@@ -5,13 +5,100 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="資訊老師黃博胤">
 <meta name="robots" content="noindex">
-<title>第 4 節 用陀螺儀轉準直角</title>
+<title>第 4 節 轉向值與直角</title>
 <link rel="stylesheet" href="../assets/course.css?v=30">
 <style>
+.carfig,.field{display:block;margin:6px auto;max-width:100%}
 .blkstack{display:inline-block;margin:6px 0 10px}
+.offvid{display:block;width:100%;max-width:560px;margin:8px auto;border-radius:12px;background:#0f172a;cursor:zoom-in}
+.offvid.big{position:fixed;inset:4vh 4vw;width:92vw;max-width:none;height:92vh;z-index:60;cursor:zoom-out;box-shadow:0 0 0 100vmax rgba(15,23,42,.8)}
+.vidcap{text-align:center;color:#475569;font-size:.95rem;margin:0 0 6px}
 .warnbox{background:#fff7ed;border:2px solid #fdba74;border-radius:12px;padding:8px 14px;margin:8px 0}
+.steer{background:#fdf2f8;border:2px solid #f9a8d4;border-radius:14px;padding:10px 14px;margin:10px 0;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.steer svg{flex:none;background:#fff;border-radius:10px}
+.steer-in{font-size:1.15rem;font-weight:700;margin:0}
+.steer-in input[type=range]{width:260px;vertical-align:middle}
+.steer-in b{display:inline-block;min-width:3.2em;text-align:center;background:#fff;border:1px solid #f9a8d4;border-radius:8px;padding:0 6px}
+.steer-side{flex:1 1 300px}
+.wbar{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:1.05rem}
+.wbar .wl{width:2.6em;font-weight:700}
+.wbar .wt{position:relative;flex:1;height:16px;background:#f1f5f9;border-radius:8px;overflow:hidden}
+.wbar .wz{position:absolute;left:50%;top:0;bottom:0;width:2px;background:#94a3b8}
+.wbar .wf{position:absolute;top:0;bottom:0}
+.wbar b{min-width:6.5em}
+.cell-key{margin:6px 0 0;font-size:1rem;color:#334155}.cell-key .num{color:#e23db8;font-weight:700;margin-left:6px}
+ul.cells{font-size:1.1rem;margin:4px 0 8px;padding-left:1.4em}ul.cells li{margin:4px 0}
+.wa{border:2px solid #86efac;border-radius:12px;padding:8px 12px;margin:10px 0;background:#fff}
+.wa-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:1.08rem}
+.wa-tabs{display:inline-flex;gap:12px;flex-wrap:wrap}.wa-grp{display:inline-flex;gap:4px;align-items:center;font-size:1rem}
+.wa-tabs button,.wa-play{font:inherit;font-size:.95rem;padding:3px 10px;border-radius:999px;border:2px solid #86efac;background:#fff;cursor:pointer}
+.wa-tabs button.on{background:#16a34a;border-color:#16a34a;color:#fff}
+.wa-play{margin-left:auto}
+.wa-body{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#wa-top{width:240px;height:240px;background:#f8fafc;border-radius:10px;flex:0 0 auto}
+.wa-side{flex:1 1 300px}
+.wa-blk{margin:4px 0 6px}.wa-blk .b{display:inline-flex;width:auto}
+#wa-wheels{width:100%;max-width:420px;height:auto;display:block}
+.dialfig{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:8px 0;background:#fdf4ff;border:2px solid #f0abfc;border-radius:12px;padding:8px 12px}
+.dialfig img{width:260px;height:auto;border-radius:8px;border:1px solid #e5e7eb}
+.dialfig figcaption{flex:1 1 280px;font-size:1.08rem;line-height:1.6}
+.u20 th:first-child,.u20 td:first-child,.u20 th:nth-child(3){white-space:nowrap}
+.circ2{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 10px}
+.circfig{flex:1 1 300px;margin:0;border:2px solid #86efac;border-radius:12px;padding:8px;background:#fff}
+.circfig svg{width:100%;height:auto;display:block;background:#f8fafc;border-radius:8px}
+.circfig figcaption{font-size:1.05rem;line-height:1.6;margin-top:6px}
+.signnote{background:#eff6ff;border:2px solid #93c5fd;border-radius:12px;padding:8px 14px;margin:10px 0;font-size:1.05rem}
+.b-ghost{background:#fff!important;color:#94a3b8!important;border:2px dashed #cbd5e1;min-width:7em;justify-content:center}
+.pick{border:2px dashed #fcd34d;background:#fffbeb;border-radius:12px;padding:8px 12px;margin:8px 0}
+.pick-q{margin:0 0 6px;font-weight:700;font-size:1.1rem}
+.pick-opts{display:flex;flex-wrap:wrap;gap:8px}
+.pick-opts button{font:inherit;padding:4px 14px;border:2px solid #fcd34d;border-radius:999px;background:#fff;cursor:pointer}
+.pick-opts button.no{border-color:#fca5a5;background:#fef2f2;color:#991b1b}
+.pick-opts button.yes{border-color:#16a34a;background:#16a34a;color:#fff}
+.pick-fb{margin:6px 0 0;font-size:1.05rem}.pick-fb.ok{color:#15803d;font-weight:700}.pick-fb.ng{color:#b45309}
 .daily{background:#f0fdf4;border:2px solid #86efac;border-radius:12px;padding:8px 14px;margin:10px 0;font-size:1.08rem}
-.blist{margin:0}.blist dt{margin:8px 0 0}.blist dt .b{display:inline-flex;width:auto}.blist dd{margin:2px 0 0 4px;font-size:1.05rem;color:#334155}
+.steer-tip{margin:8px 0 0;font-size:1.1rem}
+.plan{width:100%;border-collapse:collapse;margin:6px 0;font-size:1.05rem}
+.plan th,.plan td{border:1px solid #cbd5e1;padding:3px 8px;text-align:center}
+.plan th{background:#f1f5f9}
+.plan select,.plan input{font:inherit;padding:2px 6px;border:2px solid #cbd5e1;border-radius:8px}
+.plan input{width:4.5em;text-align:center}
+.goalcard{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.goalcard div{flex:1 1 220px;border:2px solid #cbd5e1;border-radius:12px;padding:8px 12px;background:#fff}
+.goalcard b{color:#6d28d9}
+.vs{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 10px}
+.vs>div{flex:1 1 260px;border:2px solid #e2e8f0;border-radius:12px;padding:8px 12px;background:#fff}
+.vs p{margin:6px 0 0;font-size:1.08rem}
+.vs h3{margin:0 0 4px;font-size:1.2rem}.vs h3 small{font-weight:400;color:#64748b;font-size:.85rem}
+.vs-blue{border-color:#93c5fd!important}.vs-pink{border-color:#f9a8d4!important}
+.vs-sum{font-size:1.08rem;margin:0 0 6px!important}
+.blist dt .b{display:inline-flex;width:auto}
+.blist{margin:0}.blist dt{margin:8px 0 0}.blist dd{margin:2px 0 0 4px;font-size:1.02rem;color:#334155}
+.unitbox{background:#f0f9ff;border:2px solid #7dd3fc;border-radius:12px;padding:8px 14px;margin:10px 0;font-size:1.08rem}
+.unit-t{margin:8px 0 4px}.unit-t td,.unit-t th{text-align:center;white-space:nowrap}.unit-t .l{text-align:left;white-space:normal}
+.unit-note{margin:4px 0 0;color:#475569}
+.ua{border:2px solid #c4b5fd;border-radius:12px;padding:8px 12px;margin:10px 0;background:#fff}
+.ua-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:1.08rem}
+.ua-tabs{display:inline-flex;gap:4px}
+.ua-tabs button,.ua-play{font:inherit;font-size:1rem;padding:3px 12px;border-radius:999px;border:2px solid #c4b5fd;background:#fff;cursor:pointer}
+.ua-tabs button.on{background:#7c3aed;border-color:#7c3aed;color:#fff}
+.ua-play{margin-left:auto}
+#ua-svg{display:block;width:100%;max-width:760px;height:auto;margin:4px auto 0}
+.ua-cap{background:#0f172a;color:#fff;border-radius:8px;padding:8px 14px;margin:4px 0 0;font-size:1.15rem;min-height:2.6em;line-height:1.5;text-align:center}
+.calcbox{background:#faf5ff;border:2px solid #c4b5fd;border-radius:12px;padding:8px 14px;margin:10px 0;font-size:1.08rem}
+.calcbox p{margin:6px 0}.calc-steps{margin:4px 0;padding-left:1.4em}.calc-steps li{margin:6px 0;line-height:1.9}
+.calc-steps .b{display:inline-flex;width:auto;vertical-align:middle;margin:0 2px}
+.speedbox{background:#fff7ed;border:2px solid #fdba74;border-radius:12px;padding:8px 14px;margin:10px 0;font-size:1.1rem}
+h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
+.meaning{flex:1 1 320px;font-size:1.1rem}
+.meaning p{margin:4px 0 10px}
+.meaning .tag{display:inline-block;background:#e23db8;color:#fff;font-weight:700;border-radius:8px;padding:0 8px;margin-right:8px}
+.angles{display:block;margin:4px auto}
+.found-t{margin-top:10px}
+.found-t th[colspan]{background:#dcfce7;color:#15803d}
+.found-t td{white-space:nowrap}
+.found-t input{width:3.6em!important;min-width:0}
+
 .mine{display:inline-block;min-width:3.5em;text-align:center;background:#fefce8;border:2px solid #fde047;border-radius:8px;padding:0 10px;font-weight:700}
 .cmp td.l,.cmp th.l{text-align:left}
 </style>
@@ -24,47 +111,50 @@
     <div class="hub-slot"></div>
     <div>
       <div class="sub"><a href="../index.html">← 課程目錄</a> · 第 4 節</div>
-      <h1>複習，再用陀螺儀轉準直角</h1>
-      <p class="goal1">今天結束時：<b>你們的車用陀螺儀轉出直角，走完正方形回到起點附近。</b></p>
+      <h1>複習、轉向值，再認識陀螺儀轉彎</h1>
+      <p class="goal1">今天結束時：<b>你們會用轉向值控制車子轉彎，也試出車子轉直角要幾圈。</b></p>
       <div class="meta"><span>三人一台車</span><span>用 LEGO 官方 SPIKE App</span><span>共 <span id="total-min">50</span> 分鐘</span></div>
     </div>
   </div>
   <aside class="t t-head"><details><summary>老師說明：這節的坎、準備、時間軸、卡關處理、待確認（點一下展開／收合）</summary>
     <h4>這節的一個坎</h4>
-    <p>「<b>輪子轉幾圈</b>」和「<b>車子轉幾度</b>」是兩回事。上一節學生用圈數試出直角，走正方形時 4 次轉彎的小誤差會累積，回不到起點；今天改用<b>陀螺儀直接量車子轉了幾度</b>（官方 TC1 步驟 3 的堆疊 2），再用同一個正方形比較兩種方法。</p>
+    <p>今天<b>著重在轉向值</b>：「<b>輪子轉幾圈</b>」和「<b>車子轉幾度</b>」是兩回事，轉向值管彎多急、圈數管轉多少。第 3 節只做到走 20 公分，<b>轉彎整段移到這節</b>：認識轉向積木與轉向值、用圈數試出銳角／直角／鈍角（保留量測），最後簡單認識<b>陀螺儀轉彎</b>（官方 TC1 步驟 3 堆疊 2）。陀螺儀這段<b>不量實際轉幾度</b>（老師 12/01 定），只看車子停在哪、有沒有回到起點。</p>
     <h4>先複習（5 分）</h4>
     <p>四題：①指定馬達（藍：積木上選接口；粉：先設「將運轉電機設置為」）②走 20 公分的算法依據（輪子轉一圈走多遠，20 ÷ 它）③藍粉差異 ④程式最少要有哪幾塊（複選）。第 4 題的三塊＝今天每支程式的開頭。</p>
     <h4>上課前一天一定要做</h4>
     <ul>
-      <li><b>用真車走一遍兩支程式</b>：圈數法正方形（<code>L03:sq.rot</code>）與陀螺儀正方形；記下實際回到起點差幾公分、車頭差幾度，寫進下方待確認。</li>
-      <li><b>量角器</b>：<a href="量角器_A4.docx" target="_blank" rel="noopener">A4 量角器（docx）</a>，列印用「實際大小 100 %」，圖下方 10 公分尺要量得剛好 10 公分；每隊一張，最好印在投影片膠片上或貼透明膠帶。</li>
+      <li><b>用真車走一遍</b>：轉向 100 試 0.2／0.4／0.6／0.8 圈各轉成什麼角，記下我們的車轉直角約要幾圈；再跑一次陀螺儀轉 90 度與正方形，確認能停、能回到起點附近。</li>
+      <li><b>量角器（選用）</b>：「試出直角圈數」分不清是不是直角時用。<a href="量角器_A4.docx" target="_blank" rel="noopener">A4 量角器（docx）</a>，列印用「實際大小 100 %」，圖下方 10 公分尺要量得剛好 10 公分。</li>
       <li>每隊：尺、紙膠帶（標起點與車頭方向）、平整空地（約 80×80 公分）。車子沿用上一節整台。</li>
       <li>陀螺儀要「放穩」：按下 ▶ 前車子不要動（官方 TC1 未明寫，先照 v10 規劃要求，待真機驗證）。</li>
       <li>本節沒有任何聲音。</li>
     </ul>
     <h4>時間軸（分鐘）</h4>
-    <p>領箱 0–3 → 複習 3–8 → 回想圈數法 8–10 → 走正方形（圈數）10–18 → 陀螺儀說明 18–21 → 小測驗 21–23 → 陀螺儀轉 90 度 23–32 → 陀螺儀走正方形 32–45 → 回顧測驗 45–48 → 收拾 48–50。<b>檢查點</b>：第 18 分鐘圈數法正方形量完；第 32 分鐘陀螺儀轉 90 度做完。</p>
+    <p>領箱 0–3 → 複習 3–8 → 轉彎積木說明 8–12 → 三種轉向值 12–17 → 試出直角圈數 17–28 → 陀螺儀說明 28–31 → 小測驗 31–33 → 陀螺儀轉 90 度 33–39 → 陀螺儀走正方形 39–45 → 回顧測驗 45–48 → 收拾 48–50。選做「繞過積木」不佔時間，做太快的人才做。<b>檢查點</b>：第 28 分鐘直角圈數試出來。</p>
     <h4>時間不夠時的砍法（被砍的下一節補）</h4>
     <ol>
       <li>「陀螺儀走正方形」只做一次、不做進階（走三角形）。</li>
-      <li>「陀螺儀轉 90 度」門檻表只試 89 與 45 兩列。</li>
-      <li>圈數法正方形只跑一次。</li>
+      <li>「陀螺儀轉 90 度」只做 89 那一次，不改 45。</li>
+      <li>「三種轉向值」改老師示範。</li>
+      <li>到第 45 分鐘還沒做完，直接點「收拾」（收拾永遠可以點）。</li>
     </ol>
     <h4>卡關處理</h4>
     <ul>
-      <li>車子轉了不停：偏航角方向與正負號待真機確認，若真機右轉時偏航角變負，把「＞ 89」改成「＜ -89」，並回頭修改本頁。</li>
-      <li>每次轉出來的角度不一樣：車子有沒有放穩、轉彎前有沒有先等 1 秒。</li>
+      <li>車不動：線照手冊插 C、D 了嗎？「將運轉電機設置為」是 C+D 嗎？左上角「連接」還連著嗎？</li>
+      <li>車子轉了不停：偏航角方向與正負號待真機確認，若真機右轉時偏航角變負，把「＞ 89」改成「＜ -89」，並回頭修改本頁。「＞」後面<b>不能填 179 以上</b>：偏航角只在 -180 到 179 之間（模擬器實測：填 179 車子一直轉）。</li>
+      <li>陀螺儀轉出來的位置每次不同：車子有沒有放穩、轉彎前有沒有先等 1 秒。</li>
       <li>小測驗卡住：先看答錯提示；仍卡住，網址加 <code>#teacher/s頁碼</code> 放行。</li>
     </ul>
-    <h4>沒做進這一節的（官方／v10 原排）</h4>
-    <p>量輪徑與輪距算角度、裝感測器、精準移動（距離感測器停在牆前）：這節時間不夠（複習 5 分加兩次正方形），留給下一節。輪徑上一節已量過。</p>
+    <h4>沒做進這一節的</h4>
+    <p>量輪徑與輪距算角度、裝感測器、精準移動（距離感測器停在牆前）：留給下一節。</p>
     <h4>待確認（實機驗證後寫回，並改學生頁）</h4>
     <ul>
-      <li>官方範例寫「等待直到 主機偏航角 ＞ 89」：為什麼是 89 不是 90（慣性多轉一點？）、真車實際停在幾度。</li>
+      <li>官方範例寫「等待直到偏航角 ＞ 89」：為什麼是 89 不是 90、真車實際停在幾度。</li>
       <li>偏航角右轉是正還是負（規範 §5：正負號待真機確認，頁面沒寫正負號說法）。</li>
       <li>「先等 1 秒」是否真的需要。</li>
       <li>第 4 題「速度不是必要」：只放三塊能不能動。</li>
-      <li>spike-sim 已跑過（12/01）：圈數法 0.5 圈剛好 90 度、正方形回到起點；0.45 圈離起點 9.6 公分、車頭差 36 度；陀螺儀正方形回到起點、車頭差 0；＞45 轉出 47.5 度、＞119 轉出 120 度、＞179 永遠不停。<b>模擬器沒有輪子打滑與誤差，所以圈數法在模擬器裡不會不準</b>；學生要有「圈數法不準」的體驗，要用真車，或請學生故意填偏一點的圈數。真車沒測。</li>
+      <li>「轉向值正數是不是向右」、我們的車轉直角要幾圈（學生自己試，不給答案）。</li>
+      <li>spike-sim 已跑過（12/01）：陀螺儀正方形回到起點；＞45 轉 47.5°、＞119 轉 120°、＞179 永遠不停。<b>模擬器沒有輪子打滑與誤差，圈數法 0.5 圈在模擬器是剛好 90°</b>；要讓學生試出「直角圈數」有差異，要用真車。真車沒測。</li>
     </ul>
   </details></aside>
 </header>
@@ -73,7 +163,7 @@
 
 <!-- ========== 1 領箱 ========== -->
 <section class="step" data-type="box" data-part="領箱" data-title="領箱、找齊東西" data-min="3" data-color="#64748b">
-  <p class="goal">填好身分，找齊今天要用的東西。上一節的車子照原樣用。</p>
+  <p class="goal">填好身分，找齊今天要用的東西。上一節組好的車子照原樣用。</p>
   <div class="two">
     <div class="checklist">
       <label class="chk"><input type="checkbox" data-key="box.id"><span>上面的隊伍、班級、座號填好了</span></label>
@@ -88,6 +178,7 @@
 </section>
 
 <!-- ========== 2 複習測驗 ========== -->
+
 <section class="step" data-gate data-type="quiz" data-part="複習" data-sub="小測驗" data-title="複習小測驗：上一節學了什麼" data-min="5" data-color="#0369a1">
   <p class="goal">四題，不計分。答錯會告訴你為什麼，可以再選。三個人輪流按。</p>
   <div class="quiz">
@@ -130,41 +221,133 @@
 
 
 <!-- ========== 3 回想：用圈數轉直角 ========== -->
-<section class="step" data-type="intro" data-part="圈數法" data-sub="回想" data-title="回想：上一節的直角" data-min="2" data-color="#16a34a">
-  <p class="goal">上一節你們試出：輪子轉多少圈，車頭會轉成<b>直角</b>。</p>
-  <p class="say">我們試出的直角圈數：<span class="mine" data-from="L03:sq.rot" data-empty="（上一節沒有記錄）"></span> 圈</p>
-  <p class="say">如果上一節沒有記錄，就在下一頁先用 <b>0.5 圈</b> 試。</p>
-  <div class="guess" data-key="g.sq"><p class="guess-q">先猜：照這個圈數轉 4 次、走 4 個邊，車子會回到出發的地方嗎？</p><div class="guess-opts"><button type="button" data-v="exact">剛好回到</button><button type="button" data-v="near">差一點點</button><button type="button" data-v="far">差很多</button></div><div class="guess-after" hidden>下一頁走走看，再回來。<button class="guess-reveal" type="button">看看為什麼</button></div><div class="guess-why" hidden>每個轉彎只要差幾度，走 4 個邊就會一次一次累積起來。實際差多少，要走一次量一量。</div></div>
-  <div class="t"><h4>講法</h4><p>「上一節你們試出直角要轉幾圈。我們用這個數字走一個正方形，看看會不會回到起點。先猜，再量。」</p><h4>卡點</h4><ul><li>上一節沒記錄：先用 0.5 圈（官方正方形的寫法）。這節重點是比較，不是找最準的圈數。</li></ul></div>
+
+<section class="step" data-type="intro" data-part="轉彎" data-sub="說明" data-title="轉彎積木：一格一格看懂" data-min="4" data-color="#16a34a">
+  <p class="goal">轉彎用這一塊。它有三格，<b>一格一格看</b>。</p>
+  <div class="blkrow">
+    <div class="blkcard"><span class="b b-move">向 <i class="m">右:25</i> 移動 <i>1</i> <i class="m">圈</i></span><p class="bk-zh">「轉向移動」積木</p><p class="bk-en">English：move with steering</p>
+      <p class="cell-key"><span class="num">①</span>右:25　<span class="num">②</span>1　<span class="num">③</span>圈</p></div>
+    <div class="meaning">
+      <p><span class="tag">① 右:25</span><b>往哪邊、彎多急</b>（叫「轉向值」）。它<b>不是角度</b>。</p>
+      <p><span class="tag">② 1</span><b>輪子</b>要轉多少（不是車子轉多少）。</p>
+      <p><span class="tag">③ 圈</span>②的單位。這一塊只能選<b>圈、度、秒</b>，沒有厘米。</p>
+    </div>
+  </div>
+
+  <h3 class="mini">① 轉向值：往哪邊、彎多急</h3>
+  <ul class="cells">
+    <li>往右是<b>正數</b>，積木寫「<b>右:50</b>」；往左是<b>負數</b>，積木寫「<b>左:-50</b>」。</li>
+    <li><b>0</b>：直直走。數字<b>越大</b>（不管正負），兩個輪子速度差越多，<b>彎得越急</b>。</li>
+    <li><b>100</b>（或 -100）：兩個輪子一樣快、方向相反，車子<b>在原地打轉</b>。</li>
+  </ul>
+  <figure class="dialfig"><img src="../assets/img/steer_dial.png" alt="官方 App：點轉向值那格，跳出方向盤轉盤，下方顯示「右:20」，左右有減號和加號按鈕" loading="lazy">
+    <figcaption>點「右:20」那格會跳出<b>方向盤轉盤</b>。轉盤是用來<b>選數字</b>的：轉得越偏，數字越大、彎得越急。<b>轉盤指的位置不是車子會轉的角度</b>（100 是原地打轉，不是轉 100 度）。也可以按 － ＋ 調數字。</figcaption></figure>
+  <div class="daily"><b>生活中的例子</b>　兩個人手牽手並排走，要往右轉：<b>左邊的人走快、右邊的人走慢</b>，兩人就一起往右彎。右邊的人<b>停下來</b>，左邊的人就繞著他轉一圈。兩個人<b>一個往前、一個往後</b>，就在原地打轉。車子的兩個輪子就是這兩個人。</div>
+  <p class="say">拉拉看，看兩個輪子的速度和車子怎麼走：</p>
+  <div class="steer">
+    <svg id="st-svg" viewBox="-110 -125 220 160" width="300" height="220" role="img" aria-label="轉向值示意：車子從下方出發，沿著路線移動"></svg>
+    <div class="steer-side">
+      <p class="steer-in">轉向值 <input id="st-v" type="range" min="-100" max="100" step="25" value="0" aria-label="轉向值"> <b id="st-n">0</b></p>
+      <div class="wbar"><span class="wl">左輪</span><span class="wt"><span class="wz"></span><span class="wf" id="st-wl"></span></span><b id="st-tl">100%</b></div>
+      <div class="wbar"><span class="wl">右輪</span><span class="wt"><span class="wz"></span><span class="wf" id="st-wr"></span></span><b id="st-tr">100%</b></div>
+      <p class="steer-tip" id="st-tip">0：兩個輪子一樣快，直直走。</p>
+    </div>
+  </div>
+
+  <h3 class="mini">轉向值管「圓多大」，圈數管「走多遠」</h3>
+  <div class="circ2">
+    <figure class="circfig"><svg id="cf-a" viewBox="0 40 340 220" role="img" aria-label="同樣 1 圈，右:25、右:50、右:75 三個圓的大小"></svg>
+      <figcaption><b>1. 圈數一樣（都是 1 圈），換轉向值</b><br>粗線是外側輪子走的路，三條<b>一樣長</b>。轉向值越大，<b>圓越小</b>，同樣的路就繞得越彎，車子轉得越多。</figcaption></figure>
+    <figure class="circfig"><svg id="cf-b" viewBox="0 0 300 260" role="img" aria-label="同樣右:25，輪子轉 1、2、3、4 圈時車子的方向"></svg>
+      <figcaption><b>2. 轉向值一樣（都是右:25），換圈數</b><br>圓的大小不變。圈數越多，外側輪子在圓上走得<b>越遠</b>，車子轉得<b>越多</b>。</figcaption></figure>
+  </div>
+  <h3 class="mini">② ③ 輪子轉多少：看兩個輪子</h3>
+  <div class="wa">
+    <div class="wa-head"><b>動畫：這塊積木執行時，兩個輪子怎麼轉</b>
+      <span class="wa-tabs" role="group" aria-label="選一塊積木"></span>
+      <button type="button" class="wa-play">⏸ 暫停</button>
+    </div>
+    <div class="wa-body">
+      <svg id="wa-top" viewBox="-90 -90 180 180" role="img" aria-label="從上面看車子轉彎"></svg>
+      <div class="wa-side">
+        <p class="wa-blk"><span class="b b-move" id="wa-blk"></span></p>
+        <svg id="wa-wheels" viewBox="0 0 300 120" role="img" aria-label="從側面看左輪和右輪轉多少"></svg>
+      </div>
+    </div>
+    <p class="ua-cap" id="wa-cap" aria-live="polite"></p>
+  </div>
+  <p class="signnote"><b>Python 呢？</b>　Python 直接寫數字：<code>steering=50</code> 往右，<code>steering=-50</code> 往左，和積木上的數字一樣。</p>
+  <div class="t"><h4>講法</h4><p>「拉到 0、25、50、75、100，每次看兩條速度條。0 兩輪一樣快；往右拉，右輪越來越慢；50 右輪停住；超過 50 右輪開始倒轉；100 兩輪一樣快但方向相反，原地轉。」「圈是輪子轉的圈數。拿起車子，用手把輪子轉半圈給你看——這就是 0.5 圈。」可以請兩位學生手牽手當左右輪，現場演一次。</p><h4>官方怎麼說</h4><p>官方說明（簡體）只寫：轉向值 -100 到 100；「0」直線行駛；+99／-99 弧形路徑最明顯；100／-100 以自身為中心旋轉。官方沒有寫公式；速度條用的是常見的兩輪差速算法（外側輪照設定速度，內側輪＝設定速度 ×（1 − 轉向值 ÷ 50）），真車待確認。</p><h4>粉色積木還有</h4><p>「停止運動」今天在轉直角頁用來收尾，讓車確實停住再看角度。「開始移動」（一直走到叫停）之後感測器課會用到。</p><h4>單位</h4><p>「向 ○ 移動」最後那格只有圈、度、秒（App 截圖確認，11/24），沒有厘米；今天轉彎都用「圈」。</p><h4>「圈」以哪個輪子算</h4><p>轉向值 ±100 時兩輪一樣多，沒有疑問。其他轉向值，動畫假設以<b>轉得快的那個輪子</b>為準（常見說法，官方沒寫），真車待確認。</p></div>
 </section>
 
-<!-- ========== 4 走正方形：圈數 ========== -->
-<section class="step" data-type="task" data-part="圈數法" data-sub="走正方形" data-title="用圈數走正方形，量差多少" data-min="8" data-color="#16a34a">
-  <p class="goal">照下面的範例走一個正方形，量<b>回到起點差多少</b>。</p>
+<section class="step" data-type="task" data-part="轉彎" data-sub="三種轉法" data-title="動手試：三種轉向值" data-min="5" data-color="#16a34a">
+  <p class="goal">用<b>模擬器</b>（或真車）試三種轉向值，看車子轉法有什麼不一樣。</p>
+  <div class="two">
+    <div>
+      <div class="go">
+        <span class="k">模擬器</span><span><a class="btn pri" href="https://boyinslps.github.io/robot-quest/spike-sim/" target="spikesim" rel="noopener">打開 SPIKE 模擬器</a>　真車也可以，兩個都試更好。</span>
+      </div>
+      <ol class="steps-do">
+        <li>照右邊的圖排積木。</li>
+        <li>轉向值依序改成 <b>右:25</b>、<b>右:50</b>、<b>右:100</b>，<b>只改這一格</b>，其他不動。</li>
+        <li>每改一次按 ▶，看車子怎麼走，填表。</li>
+      </ol>
+    </div>
+    <div>
+      <div class="blkstack"><span class="b b-ev hat">當程式啟動時</span><span class="b b-move">設定三塊（和剛才一樣）</span><span class="b b-move">向 <i class="x">右:○</i> 移動 <i>1</i> <i class="m">圈</i></span><span class="b b-move">停止運動</span></div>
+    </div>
+  </div>
+  <table class="rec">
+    <tr><th>轉向值</th><th>車子怎麼走</th></tr>
+    <tr><td><b>右:25</b></td><td><select data-key="tt.p25"><option value=""></option><option>往前畫一個大弧</option><option>繞著右輪轉</option><option>在原地打轉</option></select></td></tr>
+    <tr><td><b>右:50</b></td><td><select data-key="tt.p50"><option value=""></option><option>往前畫一個大弧</option><option>繞著右輪轉</option><option>在原地打轉</option></select></td></tr>
+    <tr><td><b>右:100</b></td><td><select data-key="tt.p100"><option value=""></option><option>往前畫一個大弧</option><option>繞著右輪轉</option><option>在原地打轉</option></select></td></tr>
+  </table>
+  <div class="pick"><p class="pick-q">試完三種，轉向值越大，車子？</p><div class="pick-opts"><button type="button" data-fb="三次都是輪子轉 1 圈。比一比三次車子走的路，哪一個比較彎？">走得越遠</button><button type="button" data-ok="1" data-fb="對！數字越大，右輪越慢、停住、再往後轉，車子就彎得越急，100 是原地打轉。">彎得越急</button><button type="button" data-fb="再看一次表格，三次車子走的樣子一樣嗎？">都一樣</button></div><p class="pick-fb" hidden></p></div>
+  <div class="t"><h4>講法</h4><p>「只改轉向值這一格，其他不動，才看得出差在哪。」模擬器看車子路線很清楚；真車可以把車拿起來按 ▶，看兩個輪子怎麼轉。</p><h4>參考（不要直接給）</h4><p>右:25 往前畫大弧；右:50 繞著右輪轉；右:100 原地打轉。（模擬器用同一套算法；真車若不同，照實際寫）</p><h4>卡點</h4><ul><li>三次看起來一樣：是不是改到圈數而不是轉向值？</li><li>車子往左：轉向值是不是變成「左:」？</li></ul></div>
+</section>
+
+<section class="step" data-type="task" data-part="轉彎" data-sub="轉直角" data-title="試試看：幾圈是銳角、直角、鈍角" data-min="11" data-color="#16a34a">
+  <p class="goal">改圈數試試看，找出幾圈會轉成<b>銳角</b>、<b>直角</b>、<b>鈍角</b>。</p>
+  <p class="warnbox"><b>前提：轉向值固定用「右:100」</b>，只改圈數。轉向值換了，圓的大小就變，同樣角度要的圈數也會跟著變。</p>
   <div class="two">
     <div>
       <ol class="steps-do">
-        <li>在桌上用紙膠帶貼一個<b>起點</b>，再貼一條線標出<b>車頭朝哪邊</b>。車子放好，車頭對準那條線。</li>
-        <li>照下面排程式：<b>重複 4 次</b>，裡面是「前進 20 厘米」和「轉右:100，轉我們的直角圈數」。</li>
-        <li>按 ▶，等車子停下來，<b>不要碰車子</b>。</li>
-        <li>用尺量<b>車子現在離起點幾公分</b>；用量角器量<b>車頭和一開始那條線差幾度</b>。填右邊的表。</li>
+        <li>照下面的範例排：<b>轉 → 移動 → 停止</b>。「轉」的圈數空著，自己填。</li>
+        <li>車子放在桌邊或地磚的線上，車頭<b>順著線</b>，按 ▶。車子會先轉，再往前走 20 公分。</li>
+        <li>看<b>車子走出去的方向</b>和那條線夾成什麼角，填表。</li>
+        <li>圈數從 <b>0.2</b> 開始，每次多 0.2，試到 0.8。找到「銳角變鈍角」的地方，再試中間的數字。</li>
       </ol>
-      <div class="blkstack"><span class="b b-ev hat">當程式啟動時</span><span class="b b-move">設定三塊（和上一節一樣）</span><span class="b b-ctl b-c">重複 <i>4</i> 次<span class="in"><span class="b b-move"><i class="m">↑</i> 移動 <i>20</i> <i class="m">厘米</i></span><span class="b b-move">向 <i class="m">右:100</i> 移動 <i class="x">我們的圈數</i> <i class="m">圈</i></span></span><span class="end"></span></span></div>
-      <p class="warnbox">量角器用老師發的 A4 那張：底線對齊<b>起點那條線</b>，圓心小十字對準車頭中心。</p>
+      <p class="say"><b>積木提示</b>（轉向值固定 <b>右:100</b>，只有黃色的圈數要自己試）：</p>
+      <div class="blkstack"><span class="b b-ev hat">當程式啟動時</span><span class="b b-move">將運轉電機設置為 <i class="m">C+D</i></span><span class="b b-move">將運動速度設置為 <i>50</i> %</span><span class="b b-move">將電機旋轉一圈設置為 <i>你們量的數字</i> 厘米</span><span class="b b-move">向 <i class="m">右:100</i> 移動 <i class="x">？</i> <i class="m">圈</i></span><span class="b b-move"><i class="m">↑</i> 移動 <i>20</i> <i class="m">厘米</i></span><span class="b b-move">停止運動</span></div>
+      <svg class="angles" viewBox="0 0 330 100" width="380" role="img" aria-label="三種角：銳角比直角小，直角像書本的角，鈍角比直角大">
+        <g stroke="#16a34a" stroke-width="4" fill="none" stroke-linecap="round"><path d="M20 76 H95 M20 76 L70 24"/><path d="M130 76 H205 M130 76 V14"/><path d="M240 76 H315 M240 76 L205 26"/></g>
+        <path d="M130 62 H144 V76" stroke="#16a34a" stroke-width="2" fill="none"/>
+        <g font-size="18" font-weight="700" fill="#15803d" text-anchor="middle"><text x="55" y="99">銳角</text><text x="168" y="99">直角</text><text x="278" y="99">鈍角</text></g>
+      </svg>
+      <div class="guess" data-key="g.turn"><p class="guess-q">先猜：輪子轉幾圈，車頭會轉成直角？</p><div class="guess-opts"><button type="button" data-v="less">不到 1 圈</button><button type="button" data-v="exact">剛好 1 圈</button><button type="button" data-v="more">超過 1 圈</button></div><div class="guess-after" hidden>試完再回來看。<button class="guess-reveal" type="button">看看為什麼</button></div><div class="guess-why" hidden>「圈」是輪子轉的量，不是車子轉的角度。車子轉多少，要看兩個輪子離多遠、地板滑不滑，所以要試出來。</div></div>
     </div>
     <div>
       <table class="rec">
-        <tr><th>第幾次</th><th>離起點幾公分</th><th>車頭差幾度</th></tr>
-        <tr><td>1</td><td><input type="number" step="0.1" data-key="s2.gap1" aria-label="第一次離起點幾公分"></td><td><input type="number" step="1" data-key="s2.ang1" aria-label="第一次車頭差幾度"></td></tr>
-        <tr><td>2</td><td><input type="number" step="0.1" data-key="s2.gap2" data-optional aria-label="第二次離起點幾公分"></td><td><input type="number" step="1" data-key="s2.ang2" data-optional aria-label="第二次車頭差幾度"></td></tr>
+        <tr><th>第幾次</th><th>圈數</th><th>車頭轉成</th></tr>
+        <tr><td>1</td><td><input type="number" step="0.01" data-key="t.n1" aria-label="第一次圈數"></td><td><select data-key="t.r1"><option value=""></option><option>銳角</option><option>直角</option><option>鈍角</option><option>大於 180°</option></select></td></tr>
+        <tr><td>2</td><td><input type="number" step="0.01" data-key="t.n2" aria-label="第二次圈數"></td><td><select data-key="t.r2"><option value=""></option><option>銳角</option><option>直角</option><option>鈍角</option><option>大於 180°</option></select></td></tr>
+        <tr><td>3</td><td><input type="number" step="0.01" data-key="t.n3" aria-label="第三次圈數"></td><td><select data-key="t.r3"><option value=""></option><option>銳角</option><option>直角</option><option>鈍角</option><option>大於 180°</option></select></td></tr>
+        <tr><td>4</td><td><input type="number" step="0.01" data-key="t.n4" aria-label="第四次圈數"></td><td><select data-key="t.r4"><option value=""></option><option>銳角</option><option>直角</option><option>鈍角</option><option>大於 180°</option></select></td></tr>
+        <tr><td>5</td><td><input type="number" step="0.01" data-key="t.n5" data-optional aria-label="第五次圈數"></td><td><select data-key="t.r5" data-optional><option value=""></option><option>銳角</option><option>直角</option><option>鈍角</option><option>大於 180°</option></select></td></tr>
+        <tr><td>6</td><td><input type="number" step="0.01" data-key="t.n6" data-optional aria-label="第六次圈數"></td><td><select data-key="t.r6" data-optional><option value=""></option><option>銳角</option><option>直角</option><option>鈍角</option><option>大於 180°</option></select></td></tr>
       </table>
-      <p class="say">這是「圈數法」的成績，等一下和陀螺儀比。</p>
+      <table class="rec found-t">
+        <tr><th colspan="2">我們發現</th></tr>
+        <tr><td><b>銳角</b></td><td>圈數 <input type="number" step="0.01" data-key="f.a1" aria-label="銳角圈數從"> 到 <input type="number" step="0.01" data-key="f.a2" aria-label="銳角圈數到"></td></tr>
+        <tr><td><b>直角</b></td><td>圈數 <input type="number" step="0.01" data-key="sq.rot" aria-label="轉直角用的圈數"></td></tr>
+        <tr><td><b>鈍角</b></td><td>圈數 <input type="number" step="0.01" data-key="f.o1" aria-label="鈍角圈數從"> 到 <input type="number" step="0.01" data-key="f.o2" aria-label="鈍角圈數到"></td></tr>
+      </table>
     </div>
   </div>
-  <div class="t"><h4>講法</h4><p>「走完不要碰車子，先量。差幾公分、車頭差幾度都記下來，等一下要和陀螺儀比。」</p><h4>卡點</h4><ul><li>每次差的數字不同：正常，記第 1 次就好；要重跑就起點與車頭重新對準。</li><li>不會用量角器：A4 量角器上方有用法；底線對線、圓心對頂點。</li><li>量太久：只量離起點的距離，角度估到 10 度。</li></ul></div>
+  <div class="t"><h4>講法</h4><p>「一次只改圈數，其他不動。看車子走出去的方向和桌邊（地磚線）夾的角：比書本的角小是銳角，一樣是直角，比較大是鈍角。」</p><h4>提問</h4><p>「0.4 是銳角、0.6 是鈍角，那直角會在哪裡？」讓學生自己決定試中間的數字。</p><h4>卡點</h4><ul><li>分不出是不是直角：拿課本的角或量角器靠在車頭旁比。</li><li>學生以為 100 是 100 度：官方說明「轉向值 0 直走、+99／-99 弧線最明顯、100／-100 以自身為中心旋轉」，100 不是角度；車轉幾度由圈數決定。</li><li>往左轉：轉向值方向待確認，照實際寫下來即可。</li><li>一次改很多：「只改圈數」。</li><li>時間不夠：試完 0.2、0.4、0.6、0.8 四次就填「我們發現」，直角填最接近的數字。</li></ul><h4>參考（不要直接給）</h4><p>官方驅動底座約 0.5 圈＝直角、1 圈＝轉半圈（一直線）。實機數字待確認。</p></div>
 </section>
 
-<!-- ========== 5 陀螺儀說明 ========== -->
 <section class="step" data-type="intro" data-part="陀螺儀" data-sub="說明" data-title="陀螺儀：直接量車子轉了幾度" data-min="3" data-color="#ea580c">
   <p class="goal">圈數量的是<b>輪子</b>轉多少；陀螺儀量的是<b>整台車</b>轉了幾度。</p>
   <div class="blkstack"><span class="b b-ev hat">當程式啟動時</span><span class="b b-move">設定三塊（和上一節一樣）</span><span class="b b-ctl">等待 <i>1</i> 秒</span><span class="b b-sen">將偏航角設為 <i>0</i></span><span class="b b-move">向 <i class="m">右:100</i> 開始移動</span><span class="b b-ctl">等待直到 主機 偏航 角 &gt; <i>89</i></span><span class="b b-move">停止運動</span></div>
@@ -175,7 +358,7 @@
     <dt><span class="b b-move">停止運動</span></dt><dd>車子停下來。</dd>
   </dl>
   <div class="daily"><b>生活中的例子</b>　坐在旋轉椅上轉：你不用數轉了幾圈腳，身體就知道「轉了四分之一圈了」，這就是陀螺儀。圈數法像是數腳步：腳步一樣，也可能因為地板滑，轉得不一樣。</div>
-  <p class="say">上一節陀螺儀的「轉向」數字，就是這個<b>偏航角</b>：主機平放、轉圈時會變的那個。</p>
+  <p class="say">第 2 節陀螺儀的「轉向」數字，就是這個<b>偏航角</b>：主機平放、轉圈時會變的那個。</p>
   <div class="t"><h4>講法</h4><p>「先歸零，再轉，等到偏航角到了就停。」「官方範例寫大於 89，我們先照抄，下一頁會試改這個數字。」</p><h4>待確認</h4><ul><li>官方寫 89 的原因、右轉時偏航角正負（見老師說明）。</li></ul></div>
 </section>
 
@@ -196,79 +379,131 @@
 </section>
 
 <!-- ========== 6 陀螺儀轉 90 度 ========== -->
-<section class="step" data-type="task" data-part="陀螺儀" data-sub="轉 90 度" data-title="動手：用陀螺儀轉 90 度" data-min="9" data-color="#ea580c">
-  <p class="goal">照上一頁的積木排，讓車子<b>原地轉 90 度</b>，用量角器量真的轉了幾度。</p>
+
+<section class="step" data-type="task" data-part="陀螺儀" data-sub="轉 90 度" data-title="動手：用陀螺儀轉 90 度" data-min="6" data-color="#ea580c">
+  <p class="goal">照上一頁的積木排，讓車子<b>原地轉</b>，看它轉到哪裡自己停下來。</p>
   <div class="two">
     <div>
       <ol class="steps-do">
-        <li>把上一頁整排積木照樣排出來（設定三塊 → 等待 1 秒 → 偏航角設為 0 → 向右:100 開始移動 → 等待直到 主機偏航角 ＞ 89 → 停止運動）。</li>
-        <li>起點貼紙膠帶、車頭對準線。按 ▶，<b>不要碰車子</b>，等它停。</li>
-        <li>用量角器量車頭轉了幾度，填表第一列。</li>
-        <li>只改<b>「＞」後面那個數字</b>，先猜再跑，填其他列。</li>
+        <li>把上一頁整排積木照樣排出來（設定三塊 → 等待 1 秒 → 偏航角設為 0 → 向右:100 開始移動 → 等待直到 主機 偏航 角 ＞ 89 → 停止運動）。</li>
+        <li>車子放在桌上，車頭對準一條線。按 ▶，<b>不要碰車子</b>，看它轉多少、什麼時候停。</li>
+        <li>只改<b>「＞」後面那個數字</b>，先猜再跑，看車子停的位置有什麼不同。</li>
       </ol>
-      <div class="guess" data-key="g.gy"><p class="guess-q">先猜：把 89 改成 45，車子會轉到？</p><div class="guess-opts"><button type="button" data-v="half">大約 45 度</button><button type="button" data-v="same">還是 90 度</button><button type="button" data-v="zero">不會轉</button></div><div class="guess-after" hidden>試完再回來看。<button class="guess-reveal" type="button">看看為什麼</button></div><div class="guess-why" hidden>「等待直到」就是等車子轉到那個度數才停。數字改小，等的時間變短，車子就停得早。</div></div>
+      <div class="guess" data-key="g.gy"><p class="guess-q">先猜：把 89 改成 45，車子會轉到？</p><div class="guess-opts"><button type="button" data-v="half">大約一半，轉得比較少</button><button type="button" data-v="same">還是轉一樣多</button><button type="button" data-v="zero">不會轉</button></div><div class="guess-after" hidden>試完再回來看。<button class="guess-reveal" type="button">看看為什麼</button></div><div class="guess-why" hidden>「等待直到」就是等車子轉到那個度數才停。數字改小，等的時間變短，車子就停得早，轉得比較少。</div></div>
     </div>
     <div>
-      <table class="rec">
-        <tr><th>偏航角 ＞</th><th>車頭實際轉幾度（量角器）</th></tr>
-        <tr><td><b>89</b>（官方）</td><td><input type="number" step="1" data-key="s3.a89" aria-label="大於 89 時實際轉幾度"></td></tr>
-        <tr><td><input type="number" step="1" data-key="s3.t2" aria-label="第二列門檻"></td><td><input type="number" step="1" data-key="s3.a2" aria-label="第二列實際轉幾度"></td></tr>
-        <tr><td><input type="number" step="1" data-key="s3.t3" data-optional aria-label="第三列門檻"></td><td><input type="number" step="1" data-key="s3.a3" data-optional aria-label="第三列實際轉幾度"></td></tr>
-      </table>
-      <p class="adv"><b>進階</b>　想轉 120 度，「＞」後面要改成多少？試試看，用量角器量。</p>
+      <div class="checklist">
+        <label class="chk"><input type="checkbox" data-key="s3.c1"><span>用 89 跑：車子轉了差不多一個直角，自己停下來了</span></label>
+        <label class="chk"><input type="checkbox" data-key="s3.c2"><span>改成 45 再跑：車子轉得比剛才少</span></label>
+      </div>
+      <p class="adv"><b>進階</b>　想轉比直角更大一點，「＞」後面要改成多少？試試看。</p>
     </div>
   </div>
-  <div class="t"><h4>講法</h4><p>「這一頁要讓學生看到：改『等待直到』的數字，車子轉的角度跟著變。89 轉出來接近 90，不一定剛好。」</p><h4>卡點</h4><ul><li>車子轉了不停：偏航角方向與正負號待確認，見老師說明。「＞」後面<b>不能填 179 以上</b>：偏航角只在 -180 到 179 之間，到 180 會跳回 -180，程式會永遠等不到（模擬器實測：填 179 車子一直轉）。</li><li>每次角度不同：車子有沒有放穩？起點有沒有先等 1 秒？</li><li>量角器看不懂：A4 量角器上方有用法。</li></ul></div>
+  <div class="t"><h4>講法</h4><p>「這一頁要讓學生看到：改『等待直到』的數字，車子轉的角度跟著變。不用量角度，用眼睛比較。」</p><h4>卡點</h4><ul><li>車子轉了不停：偏航角方向與正負號待確認，見老師說明。「＞」後面<b>不能填 179 以上</b>（偏航角只在 -180 到 179 之間）。</li><li>每次角度不同：車子有沒有放穩？轉彎前有沒有先等 1 秒？</li></ul></div>
 </section>
 
 <!-- ========== 7 陀螺儀走正方形 ========== -->
-<section class="step" data-type="task" data-part="陀螺儀" data-sub="走正方形" data-title="動手：用陀螺儀走正方形，和圈數比一比" data-min="13" data-color="#ea580c">
-  <p class="goal">同一個正方形，把轉彎換成陀螺儀，量<b>回到起點差多少</b>。</p>
+
+<section class="step" data-type="task" data-part="陀螺儀" data-sub="走正方形" data-title="動手：用陀螺儀走正方形" data-min="6" data-color="#ea580c">
+  <p class="goal">把轉彎換成陀螺儀，讓車子走一個正方形，看<b>有沒有回到起點</b>。</p>
   <div class="two">
     <div>
       <ol class="steps-do">
-        <li>起點和車頭方向用<b>同一組紙膠帶</b>，車子放好。</li>
+        <li>桌上貼一個<b>起點</b>，車子放好。</li>
         <li>照下面排：<b>重複 4 次</b>，裡面是「前進 20 厘米」，後面接<b>上一頁那幾塊轉彎積木</b>（每次轉彎前都先歸零）。</li>
-        <li>按 ▶，不要碰車子，量<b>離起點幾公分</b>和<b>車頭差幾度</b>，填表。</li>
-        <li>看右邊比較表：哪一種比較準？</li>
+        <li>按 ▶，不要碰車子，看車子停在哪裡。</li>
       </ol>
       <div class="blkstack"><span class="b b-ev hat">當程式啟動時</span><span class="b b-move">設定三塊（和上一節一樣）</span><span class="b b-ctl b-c">重複 <i>4</i> 次<span class="in"><span class="b b-move"><i class="m">↑</i> 移動 <i>20</i> <i class="m">厘米</i></span><span class="b b-ctl">等待 <i>1</i> 秒</span><span class="b b-sen">將偏航角設為 <i>0</i></span><span class="b b-move">向 <i class="m">右:100</i> 開始移動</span><span class="b b-ctl">等待直到 主機 偏航 角 &gt; <i>89</i></span><span class="b b-move">停止運動</span></span><span class="end"></span></span></div>
     </div>
     <div>
-      <table class="rec cmp">
-        <tr><th class="l">方法</th><th>離起點幾公分</th><th>車頭差幾度</th></tr>
-        <tr><td class="l">圈數（上一頁）</td><td><b data-mirror="s2.gap1" data-empty="＿＿"></b></td><td><b data-mirror="s2.ang1" data-empty="＿＿"></b></td></tr>
-        <tr><td class="l">陀螺儀</td><td><input type="number" step="0.1" data-key="s4.gap" aria-label="陀螺儀離起點幾公分"></td><td><input type="number" step="1" data-key="s4.ang" aria-label="陀螺儀車頭差幾度"></td></tr>
-      </table>
-      <p class="say">比起來，哪一個差得比較少？</p>
-      <select data-key="s4.better" aria-label="哪一個比較準"><option value=""></option><option value="gyro">陀螺儀</option><option value="rot">圈數</option><option value="same">差不多</option></select>
+      <p class="say">車子走完，離起點？</p>
+      <select data-key="s4.back" aria-label="車子走完離起點多遠"><option value=""></option><option value="exact">剛好回到起點</option><option value="near">差一點點</option><option value="far">差很多</option></select>
       <p class="adv"><b>進階</b>　改成走<b>正三角形</b>：每次要轉幾度？要重複幾次？（想想看：三角形轉彎的角度和正方形一樣嗎？）</p>
     </div>
   </div>
-  <div class="t"><h4>講法</h4><p>「兩種方法放在一起比。哪個準不是老師說了算，是你們量到的數字。如果陀螺儀沒有比較準，也是結果，想想為什麼。」</p><h4>卡點</h4><ul><li>結果差不多或圈數更準：正常，記下來，問「為什麼」（地板、放穩、89 對 90）。</li><li>三角形：外角 120 度，所以門檻約 119（模擬器實測 ＞119 轉出 120 度）；不要直接給。</li></ul></div>
+  <div class="t"><h4>講法</h4><p>「陀螺儀轉彎不用試圈數，數字就是角度。走完看有沒有回到起點。」不量角度，只看有沒有回到起點附近。</p><h4>卡點</h4><ul><li>差很多：車子有沒有放穩、轉彎前有沒有先歸零。</li><li>三角形：外角 120 度，所以門檻約 119；不要直接給。</li></ul></div>
 </section>
 
 <section class="step" data-gate data-type="quiz" data-part="回顧" data-sub="小測驗" data-title="回顧小測驗" data-min="3" data-color="#0369a1">
-  <p class="goal">三題，不計分。</p>
+  <p class="goal">四題，不計分。</p>
   <div class="quiz">
-    <div class="q" data-key="e1"><p class="q-t">1. 用圈數轉直角，走 4 個邊，為什麼常常回不到起點？</p><div class="opts">
-      <button type="button" data-ok="1" data-fb="圈數只管輪子轉多少，每次轉彎車子實際轉的角度有一點點不同，4 次加起來差更多。">每次轉彎都差一點點，4 次累積起來</button>
-      <button type="button" data-fb="換個輪子也一樣會有差，原因不是輪子換了。">輪子被換成別的輪子了</button>
-      <button type="button" data-fb="粉色積木直線、轉彎都能做，不是積木種類的問題。">粉色積木不能轉彎</button></div><p class="fb" hidden></p></div>
-    <div class="q" data-key="e2"><p class="q-t">2. 陀螺儀轉彎和圈數轉彎，最大的差別是什麼？</p><div class="opts">
+    <div class="q" data-key="e1"><p class="q-t">1. 轉向值 0、50、100，車子分別怎麼動？</p><div class="opts">
+      <button type="button" data-ok="1" data-fb="0：兩個輪子一樣快，直直走。50：一個輪子停住，車子繞著它轉。100：兩個輪子一樣快、方向相反，原地打轉。">0 直走、50 繞著一個輪子轉、100 原地打轉</button>
+      <button type="button" data-fb="轉向值不是角度。100 是「原地轉」，不是轉 100 度。">轉向值是車子要轉的度數</button>
+      <button type="button" data-fb="數字越大，彎得越急，所以 100 比 0 轉得多。">0 轉最多、100 不轉</button></div><p class="fb" hidden></p></div>
+    <div class="q" data-key="e2"><p class="q-t">2. 同樣是「右:50」，輪子轉的圈數從 1 圈改成 2 圈，車子會？</p><div class="opts">
+      <button type="button" data-ok="1" data-fb="轉向值管「圓多大」，圈數管「走多遠」。圓一樣大，圈數越多，車子在圓上走得越遠，轉得越多。">圓一樣大，但轉得更多</button>
+      <button type="button" data-fb="圓的大小是轉向值決定的，圈數不會改變圓的大小。">圓變得更大</button>
+      <button type="button" data-fb="圈數變多，輪子轉得更多，車子也會轉得更多。">轉得一樣多</button></div><p class="fb" hidden></p></div>
+    <div class="q" data-key="e3"><p class="q-t">3. 陀螺儀轉彎和圈數轉彎，最大的差別是什麼？</p><div class="opts">
       <button type="button" data-ok="1" data-fb="圈數看輪子轉了多少，陀螺儀看整台車真的轉了幾度。">圈數看輪子，陀螺儀看整台車真的轉了幾度</button>
       <button type="button" data-fb="兩個方法的速度都可以另外設定，不是差在快慢。">陀螺儀比較快</button>
       <button type="button" data-fb="陀螺儀在主機裡，圈數法用的馬達也有接線，差別不在線。">陀螺儀不用插線，圈數要插線</button></div><p class="fb" hidden></p></div>
-    <div class="q" data-key="e3"><p class="q-t">3. 用陀螺儀走正方形時，每一次轉彎前都要先做什麼？</p><div class="opts">
+    <div class="q" data-key="e4"><p class="q-t">4. 用陀螺儀轉彎，每一次轉彎前都要先做什麼？</p><div class="opts">
       <button type="button" data-ok="1" data-fb="每次轉彎都要重新歸零，這次的「大於 89」才是從這個轉彎開始算起的。">把偏航角設為 0</button>
       <button type="button" data-fb="換電池不是每次轉彎前的工作。">換電池</button>
-      <button type="button" data-fb="用手把車子擺正會讓比較不公平，也不是程式做的事。">用手把車子擺正</button></div><p class="fb" hidden></p></div>
+      <button type="button" data-fb="用手把車子擺正不是程式做的事。">用手把車子擺正</button></div><p class="fb" hidden></p></div>
     <p class="quiz-state"></p>
   </div>
-  <div class="t"><h4>講法</h4><p>「兩個方法各有誤差，你們量到的數字最重要。」</p></div>
+  <div class="t"><h4>講法</h4><p>「轉向值管彎多急，圈數管轉多少，陀螺儀直接看車子轉了幾度。」</p></div>
 </section>
 
 <!-- ========== 收拾 ========== -->
+
+<section class="step" data-type="task" data-part="挑戰" data-sub="繞積木" data-title="挑戰：繞過積木到終點" data-min="0" data-color="#7c3aed">
+  <p class="goal">積木擋在路中間。<b>先寫計畫</b>，再排積木，讓車繞過去、停在終點線。</p>
+  <div class="two">
+    <div>
+      <svg class="field" viewBox="0 0 300 250" width="300" role="img" aria-label="場地：下方起點線，正前方 30 公分放一塊積木，60 公分處是終點線；虛線是從右邊繞過積木的一種走法">
+        <rect x="0" y="0" width="300" height="250" fill="#f8fafc"/>
+        <rect x="70" y="222" width="160" height="5" fill="#f59e0b"/><text x="236" y="230" font-size="13" fill="#92400e">起點</text>
+        <rect x="70" y="22" width="160" height="5" fill="#16a34a"/><text x="236" y="30" font-size="13" fill="#15803d">終點</text>
+        <rect x="136" y="110" width="28" height="28" rx="4" fill="#dc2626"/><text x="104" y="129" font-size="13" fill="#b91c1c">積木</text>
+        <path d="M150 220 V180 H215 V65 H150 V34" fill="none" stroke="#7c3aed" stroke-width="3" stroke-dasharray="6 5"/>
+        <path d="M144 42 L150 32 L156 42" fill="none" stroke="#7c3aed" stroke-width="3"/>
+        <path d="M60 222 V126" stroke="#94a3b8" stroke-width="2"/><text x="6" y="178" font-size="13" fill="#475569">30 公分</text>
+        <path d="M40 222 V26" stroke="#cbd5e1" stroke-width="2"/><text x="6" y="70" font-size="13" fill="#475569">60</text><text x="6" y="86" font-size="13" fill="#475569">公分</text>
+        <rect x="136" y="228" width="28" height="18" rx="4" fill="#22d3ee"/><text x="170" y="244" font-size="12" fill="#0e7490">車</text>
+      </svg>
+      <p class="say">虛線只是一種走法，你們可以想別的。</p>
+    </div>
+    <div>
+      <p><b>計畫</b>（照順序，一列一個動作）：</p>
+      <table class="plan">
+        <tr><th>#</th><th>動作</th><th>前進／後退幾公分</th></tr>
+        <tr><td>1</td><td><select data-key="c.a1"><option value=""></option><option>前進</option><option>後退</option><option>右轉直角</option><option>左轉直角</option></select></td><td><input type="number" step="any" data-key="c.n1" data-optional aria-label="第 1 步公分"></td></tr>
+        <tr><td>2</td><td><select data-key="c.a2"><option value=""></option><option>前進</option><option>後退</option><option>右轉直角</option><option>左轉直角</option></select></td><td><input type="number" step="any" data-key="c.n2" data-optional aria-label="第 2 步公分"></td></tr>
+        <tr><td>3</td><td><select data-key="c.a3"><option value=""></option><option>前進</option><option>後退</option><option>右轉直角</option><option>左轉直角</option></select></td><td><input type="number" step="any" data-key="c.n3" data-optional aria-label="第 3 步公分"></td></tr>
+        <tr><td>4</td><td><select data-key="c.a4" data-optional><option value=""></option><option>前進</option><option>後退</option><option>右轉直角</option><option>左轉直角</option></select></td><td><input type="number" step="any" data-key="c.n4" data-optional aria-label="第 4 步公分"></td></tr>
+        <tr><td>5</td><td><select data-key="c.a5" data-optional><option value=""></option><option>前進</option><option>後退</option><option>右轉直角</option><option>左轉直角</option></select></td><td><input type="number" step="any" data-key="c.n5" data-optional aria-label="第 5 步公分"></td></tr>
+        <tr><td>6</td><td><select data-key="c.a6" data-optional><option value=""></option><option>前進</option><option>後退</option><option>右轉直角</option><option>左轉直角</option></select></td><td><input type="number" step="any" data-key="c.n6" data-optional aria-label="第 6 步公分"></td></tr>
+        <tr><td>7</td><td><select data-key="c.a7" data-optional><option value=""></option><option>前進</option><option>後退</option><option>右轉直角</option><option>左轉直角</option></select></td><td><input type="number" step="any" data-key="c.n7" data-optional aria-label="第 7 步公分"></td></tr>
+      </table>
+      <p class="say">轉直角用 <span data-mirror="sq.rot" data-empty="（上一頁找到的數字）"></span> 圈：右轉「右:100」，左轉「左:-100」。</p>
+    </div>
+  </div>
+  <ol class="steps-do">
+    <li>積木放在起點正前方 <b>30 公分</b>，終點線貼在 <b>60 公分</b>。</li>
+    <li>照計畫排積木（開頭一樣是設定三塊），按 ▶。</li>
+    <li>碰到積木或沒到終點：<b>只改計畫裡的一個數字</b>，再試。</li>
+  </ol>
+  <div class="goalcard">
+    <div><b>★ 過關</b>：沒碰到積木，車頭停在終點線前後 5 公分內。</div>
+    <div><b>★★ 進階</b>：繞過去以後，再回到起點線。</div>
+  </div>
+  <table class="rec">
+    <tr><th>第幾次</th><th>碰到積木？</th><th>車頭離終點線幾公分</th><th>這次改了什麼</th></tr>
+    <tr><td>1</td><td><select data-key="c.h1"><option value=""></option><option>沒碰到</option><option>碰到</option></select></td><td><input type="number" step="any" data-key="c.e1" aria-label="第一次離終點幾公分"></td><td>照計畫</td></tr>
+    <tr><td>2</td><td><select data-key="c.h2" data-optional><option value=""></option><option>沒碰到</option><option>碰到</option></select></td><td><input type="number" step="any" data-key="c.e2" data-optional aria-label="第二次離終點幾公分"></td><td><input type="text" data-key="c.c2" data-optional aria-label="第二次改了什麼" style="width:9em"></td></tr>
+    <tr><td>3</td><td><select data-key="c.h3" data-optional><option value=""></option><option>沒碰到</option><option>碰到</option></select></td><td><input type="number" step="any" data-key="c.e3" data-optional aria-label="第三次離終點幾公分"></td><td><input type="text" data-key="c.c3" data-optional aria-label="第三次改了什麼" style="width:9em"></td></tr>
+  </table>
+  <div class="checklist">
+    <label class="chk"><input type="checkbox" data-key="c.plan"><span>先寫了計畫，才排積木</span></label>
+    <label class="chk"><input type="checkbox" data-key="c.pass"><span>有一次沒碰到積木，停在終點線附近</span></label>
+  </div>
+  <div class="t"><h4>講法</h4><p>「先在表上用中文寫步驟，再排積木——先想清楚再寫程式（官方叫 pseudocode）。不成功就只改一個數字。」</p><h4>提問</h4><p>「為什麼第一次常常碰到？」（轉彎不是剛好直角、走的距離有誤差。）</p><h4>卡點</h4><ul><li>不知道從哪開始：指著虛線問「第一步車要往哪走、走多遠？」</li><li>排了 10 塊亂跑：先只放計畫第 1、2 列，按 ▶ 看對不對，再往下加。</li><li>桌面太小：積木改 20 公分、終點 40 公分，計畫數字照比例縮。</li></ul><h4>參考解（不要直接給）</h4><p>前進 10 → 右轉 → 前進 15 → 左轉 → 前進 50（5 步，從右邊繞過、終點在右側 15 公分處的延長線上，車頭過終點線即可）。照虛線完整繞回中線：前進 10 → 右轉 → 前進 15 → 左轉 → 前進 40 → 左轉 → 前進 15 → 右轉 → 前進 10（9 步，超過表格 7 列，可合併或寫在紙上）。</p></div>
+</section>
+
 <section class="step" data-type="box" data-part="收拾" data-title="收拾" data-min="2" data-color="#64748b">
   <p class="goal">車子不拆，整台放好。三個人一起收。</p>
   <div class="checklist">
@@ -284,5 +519,273 @@
 
 <script src="../assets/firebase-config.js"></script>
 <script src="../assets/course.js?v=31"></script>
+<script>
+/* 轉向值示意：兩輪差速算法（外側輪 100%，內側輪 = 1 - |s|/50：50 停、100 反轉）；車子沿路線動畫移動。 */
+(function () {
+  var svg = document.getElementById('st-svg'), r = document.getElementById('st-v');
+  if (!svg || !r) return;
+  var W = 19, poses = [], carEl = null, t0 = 0, raf = 0;
+  function tip(s) {
+    var a = Math.abs(s), side = s > 0 ? '右' : '左', other = s > 0 ? '左' : '右';
+    if (a === 0) return '0：兩個輪子一樣快，直直走。';
+    var lab = '「' + side + ':' + s + '」';
+    if (a < 50) return lab + '：' + side + '輪比' + other + '輪慢，車子往' + side + '彎。';
+    if (a === 50) return lab + '：' + side + '輪停住，車子繞著它轉。';
+    if (a < 100) return lab + '：' + side + '輪往後轉，車子彎得很急。';
+    return lab + '：兩個輪子一樣快、方向相反，車子在原地打轉。';
+  }
+  function car(p, op, id) {
+    var a = (p[2] + Math.PI / 2) * 180 / Math.PI;
+    return '<g' + (id ? ' id="' + id + '"' : '') + ' opacity="' + op + '" transform="translate(' + p[0].toFixed(1) + ',' + p[1].toFixed(1) + ') rotate(' + a.toFixed(1) + ')"><rect x="-8" y="-9" width="16" height="18" rx="3" fill="#22d3ee" stroke="#0e7490" stroke-width="1.5"/><rect x="-11" y="-5" width="3" height="10" fill="#0f172a"/><rect x="8" y="-5" width="3" height="10" fill="#0f172a"/><path d="M-4 -9 L0 -15 L4 -9" fill="#dc2626"/></g>';
+  }
+  function bar(el, tx, v) {
+    var pct = Math.round(v * 100);
+    el.style.left = v >= 0 ? '50%' : (50 + v * 50) + '%';
+    el.style.width = Math.abs(v) * 50 + '%';
+    el.style.background = v >= 0 ? '#16a34a' : '#dc2626';
+    tx.textContent = (pct > 0 ? '' : '') + pct + '%' + (pct < 0 ? ' 倒轉' : pct === 0 ? ' 停' : '');
+  }
+  function draw() {
+    var s = +r.value, k = 1 - Math.abs(s) / 50, vl, vr;
+    if (s >= 0) { vl = 1; vr = k; } else { vl = k; vr = 1; }
+    var x = 0, y = 0, th = -Math.PI / 2, pts = [], dt = 0.25, turned = 0, dist = 0;
+    poses = [];
+    for (var i = 0; i < 2000; i++) {
+      var v = (vl + vr) / 2, w = (vl - vr) / W;
+      x += v * Math.cos(th) * dt; y += v * Math.sin(th) * dt; th += w * dt;
+      turned += Math.abs(w * dt); dist += Math.max(Math.abs(vl), Math.abs(vr)) * dt;
+      if (i % 4 === 0) pts.push(x.toFixed(1) + ',' + y.toFixed(1));
+      poses.push([x, y, th]);
+      if (turned >= Math.PI || dist >= 100) break;
+    }
+    svg.innerHTML = car([0, 0, -Math.PI / 2], .25) + '<text x="0" y="26" text-anchor="middle" font-size="11" fill="#64748b">出發</text>' +
+      '<polyline points="0,0 ' + pts.join(' ') + '" fill="none" stroke="#e23db8" stroke-width="2.5" stroke-dasharray="5 4"/>' +
+      car(poses[poses.length - 1], .2) + car(poses[0], 1, 'st-car');
+    carEl = document.getElementById('st-car');
+    try { var b = svg.getBBox(); if (b.width) { var pad = 10, sz = Math.max(b.width, b.height * 1.37, 120) + pad * 2, h = sz / 1.37;
+      svg.setAttribute('viewBox', (b.x + b.width / 2 - sz / 2).toFixed(1) + ' ' + (b.y + b.height / 2 - h / 2).toFixed(1) + ' ' + sz.toFixed(1) + ' ' + h.toFixed(1)); } } catch (e) { }
+    document.getElementById('st-n').textContent = s;
+    document.getElementById('st-tip').textContent = tip(s);
+    bar(document.getElementById('st-wl'), document.getElementById('st-tl'), vl);
+    bar(document.getElementById('st-wr'), document.getElementById('st-tr'), vr);
+    t0 = performance.now();
+  }
+  function tick(now) {   // 3 秒走完路線，停 1 秒，再重來
+    raf = requestAnimationFrame(tick);
+    if (!carEl || !poses.length || svg.getBoundingClientRect().width === 0) return;
+    var u = (Math.max(0, now - t0) % 4000) / 3000; if (u > 1) u = 1;
+    var p = poses[Math.min(poses.length - 1, Math.floor(u * (poses.length - 1)))];
+    var a = (p[2] + Math.PI / 2) * 180 / Math.PI;
+    carEl.setAttribute('transform', 'translate(' + p[0].toFixed(1) + ',' + p[1].toFixed(1) + ') rotate(' + a.toFixed(1) + ')');
+  }
+  r.addEventListener('input', draw); draw(); raf = requestAnimationFrame(tick);
+  if (window.IntersectionObserver) new IntersectionObserver(function (es) { if (es[0].isIntersecting) draw(); }).observe(svg);
+})();
+/* 引導選擇題：選錯給提示可再選，選對顯示說明；不計星、不擋下一步。 */
+(function () {
+  [].forEach.call(document.querySelectorAll('.pick'), function (pk) {
+    var fb = pk.querySelector('.pick-fb');
+    [].forEach.call(pk.querySelectorAll('button'), function (b) {
+      b.addEventListener('click', function () {
+        if (pk.classList.contains('done')) return;
+        var ok = b.hasAttribute('data-ok');
+        b.classList.add(ok ? 'yes' : 'no');
+        fb.hidden = false; fb.textContent = b.getAttribute('data-fb'); fb.className = 'pick-fb ' + (ok ? 'ok' : 'ng');
+        if (ok) pk.classList.add('done');
+      });
+    });
+  });
+})();
+/* 單位動畫：輪子在尺上滾，配字幕。1 公分 = 12 px，輪子直徑 5.6 公分、一圈 17.5 公分。 */
+(function () {
+  var svg = document.getElementById('ua-svg'); if (!svg) return;
+  var S = 12, X0 = 50, GY = 168, R = 33.6, C = 17.5;
+  function $(id) { return document.getElementById(id); }
+  var ruler = $('ua-ruler'), h = '<line x1="' + X0 + '" y1="' + GY + '" x2="' + (X0 + 45 * S) + '" y2="' + GY + '" stroke="#94a3b8" stroke-width="2"/>';
+  for (var c = 0; c <= 45; c++) {
+    var x = X0 + c * S, big = c % 5 === 0;
+    h += '<line x1="' + x + '" y1="' + GY + '" x2="' + x + '" y2="' + (GY + (big ? 12 : 6)) + '" stroke="#94a3b8" stroke-width="' + (big ? 2 : 1) + '"/>';
+    if (big) h += '<text x="' + x + '" y="' + (GY + 28) + '" font-size="12" fill="#64748b" text-anchor="middle">' + c + '</text>';
+  }
+  ruler.innerHTML = h + '<text x="' + (X0 + 45 * S + 8) + '" y="' + (GY + 28) + '" font-size="12" fill="#64748b">公分</text>';
+  function turns(d) { return d / C; }
+  var SEG = [
+    { s: 0, a: 0, b: C, dur: 3000, cap: '「圈」＝輪子轉幾圈。看紅色記號：轉一整圈、回到上面，就是 1 圈。', cnt: function (d) { return '輪子轉了 ' + turns(d).toFixed(2) + ' 圈'; } },
+    { s: 0, a: 0, b: C / 2, dur: 1800, cap: '0.5 圈＝半圈：紅色記號只轉到下面。', cnt: function (d) { return '輪子轉了 ' + turns(d).toFixed(2) + ' 圈'; } },
+    { s: 1, a: 0, b: C / 4, dur: 1200, deg: 1, cap: '「度」也是輪子轉多少。90 度＝四分之一圈。', cnt: degc },
+    { s: 1, a: C / 4, b: C / 2, dur: 1200, deg: 1, cap: '180 度＝半圈。', cnt: degc },
+    { s: 1, a: C / 2, b: C, dur: 2000, deg: 1, cap: '360 度＝1 圈。度比圈更細，適合只轉一點點。', cnt: degc },
+    { s: 2, a: 0, b: 20, dur: 2000, sec: '50 %', cap: '「秒」＝轉幾秒就停。速度 50 %，轉 2 秒，走到這裡。', cnt: function () { return '速度 50 %'; } },
+    { s: 2, a: 0, b: 40, dur: 2000, sec: '100 %', ghost: 20, cap: '速度 100 %，一樣 2 秒，走得更遠。用「秒」時，走多遠要看速度。', cnt: function () { return '速度 100 %'; } },
+    { s: 3, a: 0, b: C, dur: 3000, dia: 1, cap: '輪子轉 1 圈，滾過的長度＝輪子一圈的長度＝直徑 × 3.14。', cnt: cmc },
+    { s: 3, a: 0, b: 20, dur: 3000, cap: '寫「移動 20 厘米」：主機算 20 ÷ 一圈的長度，算出輪子要轉幾圈。', cnt: function () { return ''; } }
+  ];
+  function degc(d) { return '輪子轉了 ' + Math.round(turns(d) * 360) + ' 度'; }
+  function cmc(d) { return '輪子轉了 ' + turns(d).toFixed(2) + ' 圈'; }
+  var HOLD = 2600, seg = 0, el = 0, last = 0, playing = true, shownCap = -1;
+  var tabs = [].slice.call(svg.parentNode.querySelectorAll('.ua-tabs button')), play = svg.parentNode.querySelector('.ua-play');
+  function render() {
+    var g = SEG[seg], u = Math.min(1, el / g.dur), d = g.a + (g.b - g.a) * u;
+    var cx = X0 + d * S, cy = GY - R, ang = turns(d) * 360;
+    $('ua-wheel').setAttribute('transform', 'translate(' + cx.toFixed(1) + ',' + cy.toFixed(1) + ')');
+    $('ua-spin').setAttribute('transform', 'rotate(' + ang.toFixed(1) + ')');
+    $('ua-trail').setAttribute('width', Math.max(0, d * S).toFixed(1));
+    $('ua-dia').style.display = $('ua-dia-t').style.display = g.dia ? '' : 'none';
+    if (g.dia) { $('ua-dia-t').setAttribute('x', cx.toFixed(1)); $('ua-dia-t').setAttribute('y', (cy - R - 8).toFixed(1)); }
+    var arc = '';
+    if (g.deg) {
+      var RR = R + 9, a0 = turns(g.a > 0 ? 0 : 0) * 360, sw = Math.min(ang, 359.9), th = sw * Math.PI / 180;
+      if (sw > 0.5) arc = 'M' + cx + ' ' + (cy - RR) + ' A' + RR + ' ' + RR + ' 0 ' + (sw > 180 ? 1 : 0) + ' 1 ' + (cx + RR * Math.sin(th)).toFixed(1) + ' ' + (cy - RR * Math.cos(th)).toFixed(1);
+    }
+    $('ua-arc').setAttribute('d', arc);
+    var gh = $('ua-ghost');
+    if (g.ghost) { var gx = X0 + g.ghost * S; gh.style.display = ''; gh.firstChild.setAttribute('x1', gx); gh.firstChild.setAttribute('x2', gx); gh.lastChild.setAttribute('x', gx); gh.lastChild.textContent = '50 %：2 秒到這裡'; }
+    else gh.style.display = 'none';
+    $('ua-count').textContent = g.cnt(d);
+    $('ua-timer').textContent = g.sec ? (2 * u).toFixed(1) + ' 秒' : '';
+    if (shownCap !== seg) { $('ua-cap').textContent = g.cap; shownCap = seg; }
+    tabs.forEach(function (b) { b.classList.toggle('on', +b.dataset.s === g.s); });
+  }
+  function tick(now) {
+    requestAnimationFrame(tick);
+    var dt = last ? Math.min(250, now - last) : 0; last = now;
+    if (svg.getBoundingClientRect().width === 0) return;
+    if (playing) { el += dt; if (el > SEG[seg].dur + HOLD) { seg = (seg + 1) % SEG.length; el = 0; } }
+    render();
+  }
+  tabs.forEach(function (b) { b.addEventListener('click', function () { for (var i = 0; i < SEG.length; i++) if (SEG[i].s === +b.dataset.s) { seg = i; el = 0; break; } playing = true; play.textContent = '⏸ 暫停'; play.setAttribute('aria-label', '暫停'); }); });
+  play.addEventListener('click', function () { playing = !playing; play.textContent = playing ? '⏸ 暫停' : '▶ 播放'; play.setAttribute('aria-label', playing ? '暫停' : '播放'); });
+  render(); requestAnimationFrame(tick);
+})();
+/* 轉彎積木動畫：上面看車子＋側面看兩個輪子。兩輪差速算法同上（外側輪 1、內側輪 1 - |s|/50），
+   「圈」假設以轉得快的輪子為準；輪子一圈 17.5 公分、輪距 11.2 公分。 */
+(function () {
+  var top = document.getElementById('wa-top'), wh = document.getElementById('wa-wheels');
+  if (!top || !wh) return;
+  var C = 17.5, W = 11.2, K = 5;   // 上視圖 1 公分 = 5 px
+  var SC = [
+    { s: 25, n: 1, cap: '右:25：兩個輪子都往前，右輪比較慢，車子往右畫一個大弧。' },
+    { s: 75, n: 1, cap: '右:75：右輪往後轉、左輪往前，車子往右彎得很急。' },
+    { s: -25, n: 1, cap: '左:-25：反過來，左輪比較慢，車子往左畫一個大弧。' },
+    { s: -75, n: 1, cap: '左:-75：左輪往後轉、右輪往前，車子往左彎得很急。' }
+  ];
+  function lab(s) { return s > 0 ? '右:' + s : s < 0 ? '左:' + s : '0'; }
+  var tabs = top.parentNode.parentNode.querySelector('.wa-tabs'), play = top.parentNode.parentNode.querySelector('.wa-play');
+  // 先選方向，再選轉向值：SC 依序是 右25、右75、左25、左75
+  tabs.innerHTML = '<span class="wa-grp">① 方向 <button type="button" data-d="0">右轉</button><button type="button" data-d="2">左轉</button></span>' +
+    '<span class="wa-grp">② 轉向值 <button type="button" data-m="0">25</button><button type="button" data-m="1">75</button></span>';
+  var dbs = [].slice.call(tabs.querySelectorAll('[data-d]')), mbs = [].slice.call(tabs.querySelectorAll('[data-m]'));
+  function speeds(s) { var k = 1 - Math.abs(s) / 50; return s >= 0 ? [1, k] : [k, 1]; }
+  function pose(c, u) {   // 回傳 [x, y, 車頭角度(順時針，度)]
+    var v = speeds(c.s), dl = c.n * u * v[0] * C, dr = c.n * u * v[1] * C;
+    var dth = (dl - dr) / W, ds = (dl + dr) / 2, x, y;
+    if (Math.abs(dth) < 1e-6) { x = 0; y = -ds; } else { var R = ds / dth; x = R * (1 - Math.cos(dth)); y = -R * Math.sin(dth); }
+    return [x * K, y * K, dth * 180 / Math.PI];
+  }
+  function carSvg(p, op, id) {
+    var hw = W / 2 * K;
+    return '<g' + (id ? ' id="' + id + '"' : '') + ' opacity="' + op + '" transform="translate(' + p[0].toFixed(1) + ',' + p[1].toFixed(1) + ') rotate(' + p[2].toFixed(1) + ')">' +
+      '<rect x="' + (-hw + 5) + '" y="-20" width="' + (2 * hw - 10) + '" height="36" rx="5" fill="#22d3ee" stroke="#0e7490" stroke-width="2"/>' +
+      '<rect x="' + (-hw - 4) + '" y="-11" width="8" height="22" rx="2" fill="#0f172a"/><rect x="' + (hw - 4) + '" y="-11" width="8" height="22" rx="2" fill="#0f172a"/>' +
+      '<text x="' + (-hw) + '" y="26" font-size="10" text-anchor="middle" fill="#0f172a">左</text><text x="' + hw + '" y="26" font-size="10" text-anchor="middle" fill="#0f172a">右</text>' +
+      '<path d="M-7 -20 L0 -32 L7 -20" fill="#dc2626"/></g>';
+  }
+  function dial(cx, name) {
+    return '<g transform="translate(' + cx + ',58)"><circle r="40" fill="#334155"/><circle r="24" fill="#e2e8f0"/>' +
+      '<g id="wa-sp-' + name + '"><line y2="-37" stroke="#dc2626" stroke-width="6" stroke-linecap="round"/><circle cy="-32" r="6" fill="#dc2626"/></g></g>';
+  }
+  wh.innerHTML = dial(75, 'l') + dial(225, 'r') +
+    '<text x="75" y="114" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a" id="wa-tl"></text>' +
+    '<text x="225" y="114" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a" id="wa-tr"></text>';
+  function wtext(name, r) {
+    var a = Math.abs(r), dir = a < 0.005 ? '停住' : r > 0 ? '往前' : '往後';
+    return name + '：' + (a < 0.005 ? '0' : a.toFixed(2)) + ' 圈 ' + dir;
+  }
+  var cur = 0, el = 0, last = 0, playing = true, DUR = 3200, HOLD = 2800, built = -1;
+  function build() {
+    var c = SC[cur], pts = [];
+    for (var i = 0; i <= 40; i++) { var q = pose(c, i / 40); pts.push(q[0].toFixed(1) + ',' + q[1].toFixed(1)); }
+    top.innerHTML = '<line x1="-90" y1="0" x2="90" y2="0" stroke="#cbd5e1" stroke-dasharray="4 4"/><line x1="0" y1="-90" x2="0" y2="90" stroke="#cbd5e1" stroke-dasharray="4 4"/>' +
+      carSvg([0, 0, 0], .18) + '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#e23db8" stroke-width="2.5" stroke-dasharray="5 4"/>' + carSvg([0, 0, 0], 1, 'wa-car') +
+      '<text x="-86" y="-76" font-size="11" fill="#64748b">從上面看</text>';
+    document.getElementById('wa-blk').innerHTML = '向 <i class="m">' + lab(c.s) + '</i> 移動 <i>' + c.n + '</i> <i class="m">圈</i>';
+    document.getElementById('wa-cap').textContent = c.cap;
+    dbs.forEach(function (b) { b.classList.toggle('on', +b.dataset.d === (cur >= 2 ? 2 : 0)); });
+    mbs.forEach(function (b) { b.classList.toggle('on', +b.dataset.m === cur % 2); });
+    built = cur;
+  }
+  function render() {
+    if (built !== cur) build();
+    var c = SC[cur], u = Math.min(1, el / DUR), p = pose(c, u), v = speeds(c.s);
+    var rl = c.n * u * v[0], rr = c.n * u * v[1];
+    document.getElementById('wa-car').setAttribute('transform', 'translate(' + p[0].toFixed(1) + ',' + p[1].toFixed(1) + ') rotate(' + p[2].toFixed(1) + ')');
+    document.getElementById('wa-sp-l').setAttribute('transform', 'rotate(' + (rl * 360).toFixed(1) + ')');
+    document.getElementById('wa-sp-r').setAttribute('transform', 'rotate(' + (rr * 360).toFixed(1) + ')');
+    document.getElementById('wa-tl').textContent = wtext('左輪', rl);
+    document.getElementById('wa-tr').textContent = wtext('右輪', rr);
+  }
+  function tick(now) {
+    requestAnimationFrame(tick);
+    var dt = last ? Math.min(250, now - last) : 0; last = now;
+    if (top.getBoundingClientRect().width === 0) return;
+    if (playing) { el += dt; if (el > DUR + HOLD) { cur = (cur + 1) % SC.length; el = 0; } }
+    render();
+  }
+  function pick(i) { cur = i; el = 0; built = -1; playing = true; play.textContent = '⏸ 暫停'; }
+  dbs.forEach(function (b) { b.addEventListener('click', function () { pick(+b.dataset.d + cur % 2); }); });
+  mbs.forEach(function (b) { b.addEventListener('click', function () { pick((cur >= 2 ? 2 : 0) + +b.dataset.m); }); });
+  play.addEventListener('click', function () { playing = !playing; play.textContent = playing ? '⏸ 暫停' : '▶ 播放'; });
+  render(); requestAnimationFrame(tick);
+})();
+/* 示意圖：轉向值決定外側輪子畫的圓多大，圈數決定在圓上走多遠（兩輪差速算法：外圓半徑 = 50 × 輪距 ÷ 轉向值；一圈 17.5 公分、輪距 11.2 公分） */
+(function () {
+  var a = document.getElementById('cf-a'), b = document.getElementById('cf-b');
+  if (!a || !b) return;
+  var W = 11.2, C = 17.5, K = 4.6, OX = 40, OY = 215;   // 車子起點（車身中心）在左下，車頭朝上，往右轉；第 1 張圖放大
+  function rOut(s) { return 50 * W / s; }
+  function car(th, s, col, lab) {   // th：車子轉了幾弳度
+    var cx = OX + (rOut(s) - W / 2) * K, R = (rOut(s) - W / 2) * K;
+    var x = cx - R * Math.cos(th), y = OY - R * Math.sin(th), deg = th * 180 / Math.PI;
+    return '<g transform="translate(' + x.toFixed(1) + ',' + y.toFixed(1) + ') rotate(' + deg.toFixed(1) + ') scale(' + (K > 5 ? .7 : 1) + ')"><rect x="-12" y="-14" width="24" height="26" rx="4" fill="' + col + '" fill-opacity=".85" stroke="#0f172a" stroke-width="1.2"/><path d="M-5 -14 L0 -22 L5 -14" fill="#dc2626"/></g>' +
+      (lab ? '<text x="' + (x + 16).toFixed(1) + '" y="' + (y - 14).toFixed(1) + '" font-size="13" font-weight="700" fill="#0f172a">' + lab + '</text>' : '');
+  }
+  function circle(s, col) {   // 外側（左）輪子畫的圓
+    var cx = OX + (rOut(s) - W / 2) * K;
+    return '<circle cx="' + cx.toFixed(1) + '" cy="' + OY + '" r="' + (rOut(s) * K).toFixed(1) + '" fill="none" stroke="' + col + '" stroke-width="1.5" stroke-dasharray="5 4" opacity=".7"/>';
+  }
+  function arc(s, n, col) {   // 外側輪子轉 n 圈走的路
+    var R = rOut(s) * K, cx = OX + (rOut(s) - W / 2) * K, th = n * C / rOut(s);
+    var x0 = cx - R, y0 = OY, x1 = cx - R * Math.cos(th), y1 = OY - R * Math.sin(th);
+    return '<path d="M' + x0.toFixed(1) + ' ' + y0 + ' A' + R.toFixed(1) + ' ' + R.toFixed(1) + ' 0 ' + (th > Math.PI ? 1 : 0) + ' 1 ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + '" fill="none" stroke="' + col + '" stroke-width="6" stroke-linecap="round"/>';
+  }
+  function startG() { return '<g transform="translate(' + OX + ',' + OY + ')"><rect x="-12" y="-14" width="24" height="26" rx="4" fill="#e2e8f0" stroke="#64748b"/><path d="M-5 -14 L0 -22 L5 -14" fill="#94a3b8"/></g><text x="' + (OX - 30) + '" y="' + (OY + 34) + '" font-size="12" fill="#64748b">出發（車頭朝上）</text>'; }
+  var A = [[25, '#16a34a'], [50, '#2563eb'], [75, '#e23db8']], h = '', K0 = K;
+  K = 7; OX = 50; OY = 250;
+  A.forEach(function (q) { h += circle(q[0], q[1]); });
+  A.forEach(function (q) { h += arc(q[0], 1, q[1]); });
+  h += startG();
+  A.forEach(function (q) { h += car(1 * C / rOut(q[0]), q[0], q[1], ''); });
+  A.forEach(function (q, i) { h += '<rect x="200" y="' + (54 + i * 20) + '" width="26" height="6" rx="3" fill="' + q[1] + '"/><text x="232" y="' + (61 + i * 20) + '" font-size="13" font-weight="700" fill="#0f172a">右:' + q[0] + '</text>'; });
+  a.innerHTML = h;
+  K = K0; OX = 40; OY = 215;
+  var s = 25, col = '#16a34a', g = circle(s, col) + arc(s, 4, '#bbf7d0') + startG();
+  [1, 2, 3, 4].forEach(function (n) { g += car(n * C / rOut(s), s, col, n + ' 圈'); });
+  b.innerHTML = g;
+})();
+/* 官方影片：點畫面一下放大、再點一下縮回（不暫停）；點到下方控制列照原本行為。 */
+(function () {
+  [].forEach.call(document.querySelectorAll('video.offvid'), function (v) {
+    var wasPlaying = false;
+    v.addEventListener('pointerdown', function () { wasPlaying = !v.paused; });
+    v.addEventListener('click', function (e) {
+      var rect = v.getBoundingClientRect();
+      if (e.clientY > rect.bottom - 48) return;
+      e.preventDefault(); v.classList.toggle('big');
+      setTimeout(function () { if ((wasPlaying || v.classList.contains('big')) && v.paused) v.play(); }, 0);   // 放大時順便播放；播放中點畫面不暫停
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') v.classList.remove('big'); });
+  });
+})();
+</script>
 </body>
 </html>
