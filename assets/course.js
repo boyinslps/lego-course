@@ -194,7 +194,36 @@
       fbEl.hidden = false; fbEl.className = 'fb good'; fbEl.innerHTML = '✔ 答對了：' + (ok ? fbHtml(ok.dataset.fb) : '');
       q.classList.add('solved');
     }
-    function reset() { opts.forEach(function (b) { b.classList.remove('good', 'bad'); b.disabled = false; }); fbEl.hidden = true; q.classList.remove('solved'); }
+    function reset() { opts.forEach(function (b) { b.classList.remove('good', 'bad', 'sel'); b.disabled = false; }); fbEl.hidden = true; q.classList.remove('solved'); }
+    /* 複選題：<div class="q" data-multi data-fb="全對的原因">，選項 data-ok="1" 是該選的；按「送出」才判定。
+       要全中才過；答錯只提示「選錯的那幾個為什麼不是必要的」與「還少選幾個」，不直接公布答案。 */
+    if (q.hasAttribute('data-multi')) {
+      var go = $('.multi-go', q), should = opts.filter(function (b) { return b.dataset.ok; });
+      var solvedMulti = function () {
+        opts.forEach(function (b) { b.classList.remove('bad', 'sel'); b.classList.toggle('good', !!b.dataset.ok); b.disabled = true; });
+        if (go) go.hidden = true;
+        fbEl.hidden = false; fbEl.className = 'fb good'; fbEl.innerHTML = '✔ 答對了：' + fbHtml(q.dataset.fb); q.classList.add('solved');
+      };
+      if (!q.__b) {
+        q.__b = 1;
+        opts.forEach(function (b) { b.addEventListener('click', function () { if (q.classList.contains('solved')) return; b.classList.remove('bad'); b.classList.toggle('sel'); fbEl.hidden = true; }); });
+        if (go) go.addEventListener('click', function () {
+          if (q.classList.contains('solved')) return;
+          var picked = opts.filter(function (b) { return b.classList.contains('sel'); });
+          var n = (+state[k + '.n'] || 0) + 1; setVal(k + '.n', n);
+          var wrong = picked.filter(function (b) { return !b.dataset.ok; }), miss = should.length - (picked.length - wrong.length);
+          if (!wrong.length && miss === 0) { setVal(k, 1); solvedMulti(); updateQuizState(); return; }
+          var msg = [];
+          if (!picked.length) msg.push('還沒選。想想看，少了哪幾塊，程式就沒辦法讓車走？');
+          wrong.forEach(function (b) { b.classList.remove('sel'); b.classList.add('bad'); msg.push('「' + b.textContent.trim() + '」不是必要的：' + (b.dataset.fb || '')); });
+          if (miss > 0 && picked.length) msg.push('還少選了 ' + miss + ' 個。');
+          fbEl.hidden = false; fbEl.className = 'fb bad'; fbEl.innerHTML = '✘ 再想想：' + msg.map(fbHtml).join('<br>');
+          updateQuizState();
+        });
+      }
+      if (state[k]) solvedMulti(); else if (reapply) { reset(); if (go) go.hidden = false; }
+      return;
+    }
     if (!q.__b) {
       q.__b = 1;
       opts.forEach(function (b) {

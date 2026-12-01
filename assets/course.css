@@ -400,3 +400,9 @@ body.mode-py [data-mode="block"]{display:none!important}
 @keyframes gy-tilt{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(16deg)}}
 @keyframes gy-turn{0%,100%{transform:rotate(-38deg)}50%{transform:rotate(38deg)}}
 @media (prefers-reduced-motion:reduce){.gy3 .mv{animation:none}}
+
+/* 複選題（data-multi） */
+.opts button.sel{background:#fde68a;border-color:#d97706;font-weight:700}
+.multi-go{font:inherit;font-size:1.1rem;font-weight:700;margin-top:10px;padding:7px 22px;border-radius:999px;border:2px solid #c2410c;background:#c2410c;color:#fff;cursor:pointer}
+.multi-go[hidden]{display:none}
+.multi-hint{margin:0 0 8px;color:#9a3412;font-size:1.05rem}

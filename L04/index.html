@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="資訊老師黃博胤">
+<meta name="robots" content="noindex">
+<title>第 4 節 用陀螺儀轉準直角</title>
+<link rel="stylesheet" href="../assets/course.css?v=30">
+<style>
+.blkstack{display:inline-block;margin:6px 0 10px}
+.warnbox{background:#fff7ed;border:2px solid #fdba74;border-radius:12px;padding:8px 14px;margin:8px 0}
+.daily{background:#f0fdf4;border:2px solid #86efac;border-radius:12px;padding:8px 14px;margin:10px 0;font-size:1.08rem}
+.blist{margin:0}.blist dt{margin:8px 0 0}.blist dt .b{display:inline-flex;width:auto}.blist dd{margin:2px 0 0 4px;font-size:1.05rem;color:#334155}
+.mine{display:inline-block;min-width:3.5em;text-align:center;background:#fefce8;border:2px solid #fde047;border-radius:8px;padding:0 10px;font-weight:700}
+.cmp td.l,.cmp th.l{text-align:left}
+</style>
+</head>
+<body data-lesson="L04" data-nopy>
+<div class="wrap">
+
+<header class="hero">
+  <div class="in">
+    <div class="hub-slot"></div>
+    <div>
+      <div class="sub"><a href="../index.html">← 課程目錄</a> · 第 4 節</div>
+      <h1>複習，再用陀螺儀轉準直角</h1>
+      <p class="goal1">今天結束時：<b>你們的車用陀螺儀轉出直角，走完正方形回到起點附近。</b></p>
+      <div class="meta"><span>三人一台車</span><span>用 LEGO 官方 SPIKE App</span><span>共 <span id="total-min">50</span> 分鐘</span></div>
+    </div>
+  </div>
+  <aside class="t t-head"><details><summary>老師說明：這節的坎、準備、時間軸、卡關處理、待確認（點一下展開／收合）</summary>
+    <h4>這節的一個坎</h4>
+    <p>「<b>輪子轉幾圈</b>」和「<b>車子轉幾度</b>」是兩回事。上一節學生用圈數試出直角，走正方形時 4 次轉彎的小誤差會累積，回不到起點；今天改用<b>陀螺儀直接量車子轉了幾度</b>（官方 TC1 步驟 3 的堆疊 2），再用同一個正方形比較兩種方法。</p>
+    <h4>先複習（5 分）</h4>
+    <p>四題：①指定馬達（藍：積木上選接口；粉：先設「將運轉電機設置為」）②走 20 公分的算法依據（輪子轉一圈走多遠，20 ÷ 它）③藍粉差異 ④程式最少要有哪幾塊（複選）。第 4 題的三塊＝今天每支程式的開頭。</p>
+    <h4>上課前一天一定要做</h4>
+    <ul>
+      <li><b>用真車走一遍兩支程式</b>：圈數法正方形（<code>L03:sq.rot</code>）與陀螺儀正方形；記下實際回到起點差幾公分、車頭差幾度，寫進下方待確認。</li>
+      <li><b>量角器</b>：<a href="量角器_A4.docx" target="_blank" rel="noopener">A4 量角器（docx）</a>，列印用「實際大小 100 %」，圖下方 10 公分尺要量得剛好 10 公分；每隊一張，最好印在投影片膠片上或貼透明膠帶。</li>
+      <li>每隊：尺、紙膠帶（標起點與車頭方向）、平整空地（約 80×80 公分）。車子沿用上一節整台。</li>
+      <li>陀螺儀要「放穩」：按下 ▶ 前車子不要動（官方 TC1 未明寫，先照 v10 規劃要求，待真機驗證）。</li>
+      <li>本節沒有任何聲音。</li>
+    </ul>
+    <h4>時間軸（分鐘）</h4>
+    <p>領箱 0–3 → 複習 3–8 → 回想圈數法 8–10 → 走正方形（圈數）10–18 → 陀螺儀說明 18–21 → 小測驗 21–23 → 陀螺儀轉 90 度 23–32 → 陀螺儀走正方形 32–45 → 回顧測驗 45–48 → 收拾 48–50。<b>檢查點</b>：第 18 分鐘圈數法正方形量完；第 32 分鐘陀螺儀轉 90 度做完。</p>
+    <h4>時間不夠時的砍法（被砍的下一節補）</h4>
+    <ol>
+      <li>「陀螺儀走正方形」只做一次、不做進階（走三角形）。</li>
+      <li>「陀螺儀轉 90 度」門檻表只試 89 與 45 兩列。</li>
+      <li>圈數法正方形只跑一次。</li>
+    </ol>
+    <h4>卡關處理</h4>
+    <ul>
+      <li>車子轉了不停：偏航角方向與正負號待真機確認，若真機右轉時偏航角變負，把「＞ 89」改成「＜ -89」，並回頭修改本頁。</li>
+      <li>每次轉出來的角度不一樣：車子有沒有放穩、轉彎前有沒有先等 1 秒。</li>
+      <li>小測驗卡住：先看答錯提示；仍卡住，網址加 <code>#teacher/s頁碼</code> 放行。</li>
+    </ul>
+    <h4>沒做進這一節的（官方／v10 原排）</h4>
+    <p>量輪徑與輪距算角度、裝感測器、精準移動（距離感測器停在牆前）：這節時間不夠（複習 5 分加兩次正方形），留給下一節。輪徑上一節已量過。</p>
+    <h4>待確認（實機驗證後寫回，並改學生頁）</h4>
+    <ul>
+      <li>官方範例寫「等待直到 主機偏航角 ＞ 89」：為什麼是 89 不是 90（慣性多轉一點？）、真車實際停在幾度。</li>
+      <li>偏航角右轉是正還是負（規範 §5：正負號待真機確認，頁面沒寫正負號說法）。</li>
+      <li>「先等 1 秒」是否真的需要。</li>
+      <li>第 4 題「速度不是必要」：只放三塊能不能動。</li>
+      <li>spike-sim 已跑過（12/01）：圈數法 0.5 圈剛好 90 度、正方形回到起點；0.45 圈離起點 9.6 公分、車頭差 36 度；陀螺儀正方形回到起點、車頭差 0；＞45 轉出 47.5 度、＞119 轉出 120 度、＞179 永遠不停。<b>模擬器沒有輪子打滑與誤差，所以圈數法在模擬器裡不會不準</b>；學生要有「圈數法不準」的體驗，要用真車，或請學生故意填偏一點的圈數。真車沒測。</li>
+    </ul>
+  </details></aside>
+</header>
+
+<div class="idbar"></div>
+
+<!-- ========== 1 領箱 ========== -->
+<section class="step" data-type="box" data-part="領箱" data-title="領箱、找齊東西" data-min="3" data-color="#64748b">
+  <p class="goal">填好身分，找齊今天要用的東西。上一節的車子照原樣用。</p>
+  <div class="two">
+    <div class="checklist">
+      <label class="chk"><input type="checkbox" data-key="box.id"><span>上面的隊伍、班級、座號填好了</span></label>
+      <label class="chk"><input type="checkbox" data-key="box.car"><span>車子拿出來，馬達線還插在 C、D</span></label>
+      <label class="chk"><input type="checkbox" data-key="box.ruler"><span>一把尺（老師發）</span></label>
+    </div>
+    <div class="go">
+      <span class="k">官方</span><span><a class="btn pri" href="https://spike.legoeducation.com/prime/lobby/" target="spike" rel="noopener">打開官方 App</a>　先留著，等一下寫程式要用。</span>
+    </div>
+  </div>
+  <div class="t"><h4>講法</h4><p>「三分鐘：車拿出來、檢查線、打開 App 先放著。」</p><h4>卡點</h4><ul><li>車被拆了或線掉了：先照上一節的接法補回（左輪 C、右輪 D）。</li></ul></div>
+</section>
+
+<!-- ========== 2 複習測驗 ========== -->
+<section class="step" data-gate data-type="quiz" data-part="複習" data-sub="小測驗" data-title="複習小測驗：上一節學了什麼" data-min="5" data-color="#0369a1">
+  <p class="goal">四題，不計分。答錯會告訴你為什麼，可以再選。三個人輪流按。</p>
+  <div class="quiz">
+    <div class="q" data-key="rv1"><p class="q-t">1. 要讓馬達轉，怎麼告訴積木「是哪顆馬達」？</p><div class="opts">
+      <button type="button" data-ok="1" data-fb="藍色積木自己有接口（例如 C）可以選；粉色積木要先用「將運轉電機設置為 C+D」說哪兩顆是輪子，後面的粉色積木就不用再選。">藍色：在積木上直接選接口。粉色：先放「將運轉電機設置為 C+D」</button>
+      <button type="button" data-fb="粉色積木上沒有接口可以選，它靠前面那一塊「將運轉電機設置為」。">兩種都在每一塊積木上選接口</button>
+      <button type="button" data-fb="藍色積木自己就有接口可以選，不用先設定。">兩種都要先放「將運轉電機設置為」</button>
+      <button type="button" data-fb="主機不會自己猜，一定要在積木上或設定裡告訴它。">不用說，主機看線就知道</button></div><p class="fb" hidden></p></div>
+
+    <div class="q" data-key="rv2"><p class="q-t">2. 要走 20 公分，改成用「圈」來寫時，要填幾圈？這個數字是依據什麼算出來的？</p><div class="opts">
+      <button type="button" data-ok="1" data-fb="輪子轉 1 圈走多遠是固定的（輪徑 × 3.14，或照官方設定的數字）。例如一圈 17.5 公分：20 ÷ 17.5 ≈ 1.14 圈，再乘 360 約 411 度。">輪子轉一圈走幾公分，用 20 ÷ 這個數</button>
+      <button type="button" data-fb="速度只改快慢，不改「轉一圈走多遠」，所以不是算圈數的依據。">馬達的速度是幾 %</button>
+      <button type="button" data-fb="接口只決定是哪顆馬達，和走多遠無關。">馬達插在哪個接口</button>
+      <button type="button" data-fb="秒要看速度，速度一改走的距離就變，不能拿來算圈數。">車子走了幾秒</button></div><p class="fb" hidden></p></div>
+
+    <div class="q" data-key="rv3"><p class="q-t">3. 藍色積木和粉色積木，最大的差別是什麼？</p><div class="opts">
+      <button type="button" data-ok="1" data-fb="藍色一次只管一顆馬達；粉色兩顆一起當成一台車，還有厘米、英寸可以用，也能設轉向值。">藍色一次管一顆馬達；粉色兩顆一起當成車子，還能用厘米和轉向</button>
+      <button type="button" data-fb="速度是各自另外設定的，顏色不決定快慢。">藍色比較快，粉色比較慢</button>
+      <button type="button" data-fb="粉色直線、轉彎都能做；藍色只轉一顆，車子不會直直走。">藍色用來走直線，粉色用來轉彎</button>
+      <button type="button" data-fb="兩種都能控制我們這台車的馬達，只是一次管幾顆不一樣。">粉色只能用在別台車</button></div><p class="fb" hidden></p></div>
+
+    <div class="q" data-key="rv4" data-multi data-fb="沒有「當程式啟動時」，程式不知道什麼時候開始；沒有「將運轉電機設置為」，粉色積木不知道哪兩顆是輪子；沒有「移動」，就沒有積木叫車子走。速度有預設值，走固定距離也會自己停，只走一次不用重複。">
+      <p class="q-t">4. 要讓車子往前走 20 公分，程式<b>一定要有</b>哪些積木？（可複選，選好按「送出答案」）</p>
+      <p class="multi-hint">放了更好、但「少了也能走」的，不要選。</p>
+      <div class="opts">
+        <button type="button" data-ok="1">當程式啟動時</button>
+        <button type="button" data-ok="1">將運轉電機設置為 C+D</button>
+        <button type="button" data-ok="1">↑ 移動 20 厘米</button>
+        <button type="button" data-fb="速度有預設值（50 %），不放也能走，只是照預設的速度。">將運動速度設置為 50 %</button>
+        <button type="button" data-fb="走「固定距離」的積木走完會自己停，不用另外停。">停止移動</button>
+        <button type="button" data-fb="只走一次，不用重複。">重複 4 次</button>
+      </div>
+      <button type="button" class="multi-go">送出答案</button>
+      <p class="fb" hidden></p>
+    </div>
+    <p class="quiz-state"></p>
+  </div>
+  <div class="t"><h4>講法</h4><p>「四題都是上一節學過的。答錯別急，看提示再選。第四題要選好幾個，選完按送出。」</p><h4>參考答案</h4><p>1：藍色在積木上選接口，粉色先設「將運轉電機設置為」。2：輪子轉一圈走多遠。3：一顆 vs 兩顆當車子。4：當程式啟動時、將運轉電機設置為、移動（速度等其他的不是必要）。</p></div>
+</section>
+
+
+<!-- ========== 3 回想：用圈數轉直角 ========== -->
+<section class="step" data-type="intro" data-part="圈數法" data-sub="回想" data-title="回想：上一節的直角" data-min="2" data-color="#16a34a">
+  <p class="goal">上一節你們試出：輪子轉多少圈，車頭會轉成<b>直角</b>。</p>
+  <p class="say">我們試出的直角圈數：<span class="mine" data-from="L03:sq.rot" data-empty="（上一節沒有記錄）"></span> 圈</p>
+  <p class="say">如果上一節沒有記錄，就在下一頁先用 <b>0.5 圈</b> 試。</p>
+  <div class="guess" data-key="g.sq"><p class="guess-q">先猜：照這個圈數轉 4 次、走 4 個邊，車子會回到出發的地方嗎？</p><div class="guess-opts"><button type="button" data-v="exact">剛好回到</button><button type="button" data-v="near">差一點點</button><button type="button" data-v="far">差很多</button></div><div class="guess-after" hidden>下一頁走走看，再回來。<button class="guess-reveal" type="button">看看為什麼</button></div><div class="guess-why" hidden>每個轉彎只要差幾度，走 4 個邊就會一次一次累積起來。實際差多少，要走一次量一量。</div></div>
+  <div class="t"><h4>講法</h4><p>「上一節你們試出直角要轉幾圈。我們用這個數字走一個正方形，看看會不會回到起點。先猜，再量。」</p><h4>卡點</h4><ul><li>上一節沒記錄：先用 0.5 圈（官方正方形的寫法）。這節重點是比較，不是找最準的圈數。</li></ul></div>
+</section>
+
+<!-- ========== 4 走正方形：圈數 ========== -->
+<section class="step" data-type="task" data-part="圈數法" data-sub="走正方形" data-title="用圈數走正方形，量差多少" data-min="8" data-color="#16a34a">
+  <p class="goal">照下面的範例走一個正方形，量<b>回到起點差多少</b>。</p>
+  <div class="two">
+    <div>
+      <ol class="steps-do">
+        <li>在桌上用紙膠帶貼一個<b>起點</b>，再貼一條線標出<b>車頭朝哪邊</b>。車子放好，車頭對準那條線。</li>
+        <li>照下面排程式：<b>重複 4 次</b>，裡面是「前進 20 厘米」和「轉右:100，轉我們的直角圈數」。</li>
+        <li>按 ▶，等車子停下來，<b>不要碰車子</b>。</li>
+        <li>用尺量<b>車子現在離起點幾公分</b>；用量角器量<b>車頭和一開始那條線差幾度</b>。填右邊的表。</li>
+      </ol>
+      <div class="blkstack"><span class="b b-ev hat">當程式啟動時</span><span class="b b-move">設定三塊（和上一節一樣）</span><span class="b b-ctl b-c">重複 <i>4</i> 次<span class="in"><span class="b b-move"><i class="m">↑</i> 移動 <i>20</i> <i class="m">厘米</i></span><span class="b b-move">向 <i class="m">右:100</i> 移動 <i class="x">我們的圈數</i> <i class="m">圈</i></span></span><span class="end"></span></span></div>
+      <p class="warnbox">量角器用老師發的 A4 那張：底線對齊<b>起點那條線</b>，圓心小十字對準車頭中心。</p>
+    </div>
+    <div>
+      <table class="rec">
+        <tr><th>第幾次</th><th>離起點幾公分</th><th>車頭差幾度</th></tr>
+        <tr><td>1</td><td><input type="number" step="0.1" data-key="s2.gap1" aria-label="第一次離起點幾公分"></td><td><input type="number" step="1" data-key="s2.ang1" aria-label="第一次車頭差幾度"></td></tr>
+        <tr><td>2</td><td><input type="number" step="0.1" data-key="s2.gap2" data-optional aria-label="第二次離起點幾公分"></td><td><input type="number" step="1" data-key="s2.ang2" data-optional aria-label="第二次車頭差幾度"></td></tr>
+      </table>
+      <p class="say">這是「圈數法」的成績，等一下和陀螺儀比。</p>
+    </div>
+  </div>
+  <div class="t"><h4>講法</h4><p>「走完不要碰車子，先量。差幾公分、車頭差幾度都記下來，等一下要和陀螺儀比。」</p><h4>卡點</h4><ul><li>每次差的數字不同：正常，記第 1 次就好；要重跑就起點與車頭重新對準。</li><li>不會用量角器：A4 量角器上方有用法；底線對線、圓心對頂點。</li><li>量太久：只量離起點的距離，角度估到 10 度。</li></ul></div>
+</section>
+
+<!-- ========== 5 陀螺儀說明 ========== -->
+<section class="step" data-type="intro" data-part="陀螺儀" data-sub="說明" data-title="陀螺儀：直接量車子轉了幾度" data-min="3" data-color="#ea580c">
+  <p class="goal">圈數量的是<b>輪子</b>轉多少；陀螺儀量的是<b>整台車</b>轉了幾度。</p>
+  <div class="blkstack"><span class="b b-ev hat">當程式啟動時</span><span class="b b-move">設定三塊（和上一節一樣）</span><span class="b b-ctl">等待 <i>1</i> 秒</span><span class="b b-sen">將偏航角設為 <i>0</i></span><span class="b b-move">向 <i class="m">右:100</i> 開始移動</span><span class="b b-ctl">等待直到 主機 偏航 角 &gt; <i>89</i></span><span class="b b-move">停止運動</span></div>
+  <dl class="blist">
+    <dt><span class="b b-sen">將偏航角設為 0</span></dt><dd>把「轉了幾度」的計數<b>歸零</b>，從現在開始算。（官方 English：set yaw angle to 0）</dd>
+    <dt><span class="b b-move">向 右:100 開始移動</span></dt><dd>車子<b>開始轉</b>，一直轉，不會自己停。</dd>
+    <dt><span class="b b-ctl">等待直到 主機 偏航 角 &gt; 89</span></dt><dd>程式<b>停在這裡等</b>，等到車子轉過 89 度才往下。</dd>
+    <dt><span class="b b-move">停止運動</span></dt><dd>車子停下來。</dd>
+  </dl>
+  <div class="daily"><b>生活中的例子</b>　坐在旋轉椅上轉：你不用數轉了幾圈腳，身體就知道「轉了四分之一圈了」，這就是陀螺儀。圈數法像是數腳步：腳步一樣，也可能因為地板滑，轉得不一樣。</div>
+  <p class="say">上一節陀螺儀的「轉向」數字，就是這個<b>偏航角</b>：主機平放、轉圈時會變的那個。</p>
+  <div class="t"><h4>講法</h4><p>「先歸零，再轉，等到偏航角到了就停。」「官方範例寫大於 89，我們先照抄，下一頁會試改這個數字。」</p><h4>待確認</h4><ul><li>官方寫 89 的原因、右轉時偏航角正負（見老師說明）。</li></ul></div>
+</section>
+
+<section class="step" data-gate data-type="quiz" data-part="陀螺儀" data-sub="小測驗" data-title="陀螺儀小測驗" data-min="2" data-color="#ea580c">
+  <p class="goal">兩題，不計分。答錯會告訴你為什麼，可以再選。</p>
+  <div class="quiz">
+    <div class="q" data-key="g1"><p class="q-t">1. 「偏航角」這個數字量的是什麼？</p><div class="opts">
+      <button type="button" data-ok="1" data-fb="偏航角是主機（也就是整台車）在平地上轉了幾度。">整台車轉了幾度</button>
+      <button type="button" data-fb="輪子轉幾圈是馬達的工作，陀螺儀不管輪子。">輪子轉了幾圈</button>
+      <button type="button" data-fb="前面有多遠是距離感測器量的。">前面離牆有多遠</button></div><p class="fb" hidden></p></div>
+    <div class="q" data-key="g2"><p class="q-t">2. 轉彎前，為什麼要先放「將偏航角設為 0」？</p><div class="opts">
+      <button type="button" data-ok="1" data-fb="歸零之後從 0 開始算，「大於 89」才代表「從現在起轉了快 90 度」。">從 0 開始算，才知道從現在起轉了幾度</button>
+      <button type="button" data-fb="歸零不會改變車子的快慢，速度是另一塊積木。">讓車子轉得比較快</button>
+      <button type="button" data-fb="停下來是「停止運動」的工作，歸零不會讓馬達停。">讓馬達先停下來</button></div><p class="fb" hidden></p></div>
+    <p class="quiz-state"></p>
+  </div>
+  <div class="t"><h4>講法</h4><p>「輪子轉幾圈和車子轉幾度，是兩個不同的數字。」</p></div>
+</section>
+
+<!-- ========== 6 陀螺儀轉 90 度 ========== -->
+<section class="step" data-type="task" data-part="陀螺儀" data-sub="轉 90 度" data-title="動手：用陀螺儀轉 90 度" data-min="9" data-color="#ea580c">
+  <p class="goal">照上一頁的積木排，讓車子<b>原地轉 90 度</b>，用量角器量真的轉了幾度。</p>
+  <div class="two">
+    <div>
+      <ol class="steps-do">
+        <li>把上一頁整排積木照樣排出來（設定三塊 → 等待 1 秒 → 偏航角設為 0 → 向右:100 開始移動 → 等待直到 主機偏航角 ＞ 89 → 停止運動）。</li>
+        <li>起點貼紙膠帶、車頭對準線。按 ▶，<b>不要碰車子</b>，等它停。</li>
+        <li>用量角器量車頭轉了幾度，填表第一列。</li>
+        <li>只改<b>「＞」後面那個數字</b>，先猜再跑，填其他列。</li>
+      </ol>
+      <div class="guess" data-key="g.gy"><p class="guess-q">先猜：把 89 改成 45，車子會轉到？</p><div class="guess-opts"><button type="button" data-v="half">大約 45 度</button><button type="button" data-v="same">還是 90 度</button><button type="button" data-v="zero">不會轉</button></div><div class="guess-after" hidden>試完再回來看。<button class="guess-reveal" type="button">看看為什麼</button></div><div class="guess-why" hidden>「等待直到」就是等車子轉到那個度數才停。數字改小，等的時間變短，車子就停得早。</div></div>
+    </div>
+    <div>
+      <table class="rec">
+        <tr><th>偏航角 ＞</th><th>車頭實際轉幾度（量角器）</th></tr>
+        <tr><td><b>89</b>（官方）</td><td><input type="number" step="1" data-key="s3.a89" aria-label="大於 89 時實際轉幾度"></td></tr>
+        <tr><td><input type="number" step="1" data-key="s3.t2" aria-label="第二列門檻"></td><td><input type="number" step="1" data-key="s3.a2" aria-label="第二列實際轉幾度"></td></tr>
+        <tr><td><input type="number" step="1" data-key="s3.t3" data-optional aria-label="第三列門檻"></td><td><input type="number" step="1" data-key="s3.a3" data-optional aria-label="第三列實際轉幾度"></td></tr>
+      </table>
+      <p class="adv"><b>進階</b>　想轉 120 度，「＞」後面要改成多少？試試看，用量角器量。</p>
+    </div>
+  </div>
+  <div class="t"><h4>講法</h4><p>「這一頁要讓學生看到：改『等待直到』的數字，車子轉的角度跟著變。89 轉出來接近 90，不一定剛好。」</p><h4>卡點</h4><ul><li>車子轉了不停：偏航角方向與正負號待確認，見老師說明。「＞」後面<b>不能填 179 以上</b>：偏航角只在 -180 到 179 之間，到 180 會跳回 -180，程式會永遠等不到（模擬器實測：填 179 車子一直轉）。</li><li>每次角度不同：車子有沒有放穩？起點有沒有先等 1 秒？</li><li>量角器看不懂：A4 量角器上方有用法。</li></ul></div>
+</section>
+
+<!-- ========== 7 陀螺儀走正方形 ========== -->
+<section class="step" data-type="task" data-part="陀螺儀" data-sub="走正方形" data-title="動手：用陀螺儀走正方形，和圈數比一比" data-min="13" data-color="#ea580c">
+  <p class="goal">同一個正方形，把轉彎換成陀螺儀，量<b>回到起點差多少</b>。</p>
+  <div class="two">
+    <div>
+      <ol class="steps-do">
+        <li>起點和車頭方向用<b>同一組紙膠帶</b>，車子放好。</li>
+        <li>照下面排：<b>重複 4 次</b>，裡面是「前進 20 厘米」，後面接<b>上一頁那幾塊轉彎積木</b>（每次轉彎前都先歸零）。</li>
+        <li>按 ▶，不要碰車子，量<b>離起點幾公分</b>和<b>車頭差幾度</b>，填表。</li>
+        <li>看右邊比較表：哪一種比較準？</li>
+      </ol>
+      <div class="blkstack"><span class="b b-ev hat">當程式啟動時</span><span class="b b-move">設定三塊（和上一節一樣）</span><span class="b b-ctl b-c">重複 <i>4</i> 次<span class="in"><span class="b b-move"><i class="m">↑</i> 移動 <i>20</i> <i class="m">厘米</i></span><span class="b b-ctl">等待 <i>1</i> 秒</span><span class="b b-sen">將偏航角設為 <i>0</i></span><span class="b b-move">向 <i class="m">右:100</i> 開始移動</span><span class="b b-ctl">等待直到 主機 偏航 角 &gt; <i>89</i></span><span class="b b-move">停止運動</span></span><span class="end"></span></span></div>
+    </div>
+    <div>
+      <table class="rec cmp">
+        <tr><th class="l">方法</th><th>離起點幾公分</th><th>車頭差幾度</th></tr>
+        <tr><td class="l">圈數（上一頁）</td><td><b data-mirror="s2.gap1" data-empty="＿＿"></b></td><td><b data-mirror="s2.ang1" data-empty="＿＿"></b></td></tr>
+        <tr><td class="l">陀螺儀</td><td><input type="number" step="0.1" data-key="s4.gap" aria-label="陀螺儀離起點幾公分"></td><td><input type="number" step="1" data-key="s4.ang" aria-label="陀螺儀車頭差幾度"></td></tr>
+      </table>
+      <p class="say">比起來，哪一個差得比較少？</p>
+      <select data-key="s4.better" aria-label="哪一個比較準"><option value=""></option><option value="gyro">陀螺儀</option><option value="rot">圈數</option><option value="same">差不多</option></select>
+      <p class="adv"><b>進階</b>　改成走<b>正三角形</b>：每次要轉幾度？要重複幾次？（想想看：三角形轉彎的角度和正方形一樣嗎？）</p>
+    </div>
+  </div>
+  <div class="t"><h4>講法</h4><p>「兩種方法放在一起比。哪個準不是老師說了算，是你們量到的數字。如果陀螺儀沒有比較準，也是結果，想想為什麼。」</p><h4>卡點</h4><ul><li>結果差不多或圈數更準：正常，記下來，問「為什麼」（地板、放穩、89 對 90）。</li><li>三角形：外角 120 度，所以門檻約 119（模擬器實測 ＞119 轉出 120 度）；不要直接給。</li></ul></div>
+</section>
+
+<section class="step" data-gate data-type="quiz" data-part="回顧" data-sub="小測驗" data-title="回顧小測驗" data-min="3" data-color="#0369a1">
+  <p class="goal">三題，不計分。</p>
+  <div class="quiz">
+    <div class="q" data-key="e1"><p class="q-t">1. 用圈數轉直角，走 4 個邊，為什麼常常回不到起點？</p><div class="opts">
+      <button type="button" data-ok="1" data-fb="圈數只管輪子轉多少，每次轉彎車子實際轉的角度有一點點不同，4 次加起來差更多。">每次轉彎都差一點點，4 次累積起來</button>
+      <button type="button" data-fb="換個輪子也一樣會有差，原因不是輪子換了。">輪子被換成別的輪子了</button>
+      <button type="button" data-fb="粉色積木直線、轉彎都能做，不是積木種類的問題。">粉色積木不能轉彎</button></div><p class="fb" hidden></p></div>
+    <div class="q" data-key="e2"><p class="q-t">2. 陀螺儀轉彎和圈數轉彎，最大的差別是什麼？</p><div class="opts">
+      <button type="button" data-ok="1" data-fb="圈數看輪子轉了多少，陀螺儀看整台車真的轉了幾度。">圈數看輪子，陀螺儀看整台車真的轉了幾度</button>
+      <button type="button" data-fb="兩個方法的速度都可以另外設定，不是差在快慢。">陀螺儀比較快</button>
+      <button type="button" data-fb="陀螺儀在主機裡，圈數法用的馬達也有接線，差別不在線。">陀螺儀不用插線，圈數要插線</button></div><p class="fb" hidden></p></div>
+    <div class="q" data-key="e3"><p class="q-t">3. 用陀螺儀走正方形時，每一次轉彎前都要先做什麼？</p><div class="opts">
+      <button type="button" data-ok="1" data-fb="每次轉彎都要重新歸零，這次的「大於 89」才是從這個轉彎開始算起的。">把偏航角設為 0</button>
+      <button type="button" data-fb="換電池不是每次轉彎前的工作。">換電池</button>
+      <button type="button" data-fb="用手把車子擺正會讓比較不公平，也不是程式做的事。">用手把車子擺正</button></div><p class="fb" hidden></p></div>
+    <p class="quiz-state"></p>
+  </div>
+  <div class="t"><h4>講法</h4><p>「兩個方法各有誤差，你們量到的數字最重要。」</p></div>
+</section>
+
+<!-- ========== 收拾 ========== -->
+<section class="step" data-type="box" data-part="收拾" data-title="收拾" data-min="2" data-color="#64748b">
+  <p class="goal">車子不拆，整台放好。三個人一起收。</p>
+  <div class="checklist">
+    <label class="chk"><input type="checkbox" data-key="tidy.parts"><span>尺還給老師，零件放回盒子，桌上沒有掉零件</span></label>
+    <label class="chk"><input type="checkbox" data-key="tidy.cable"><span>線整理好，沒有垂到輪子旁邊</span></label>
+    <label class="chk"><input type="checkbox" data-key="tidy.off"><span>主機關機（長按電源鍵），接上充電線</span></label>
+    <label class="chk"><input type="checkbox" data-key="tidy.box"><span>車子放進箱子內（不拆），蓋好</span></label>
+  </div>
+  <div class="t"><h4>講法</h4><p>「最後兩分鐘一起收：一個人唸清單，兩個人檢查。車不拆，下一節直接用。」</p></div>
+</section>
+
+</div>
+
+<script src="../assets/firebase-config.js"></script>
+<script src="../assets/course.js?v=31"></script>
+</body>
+</html>
