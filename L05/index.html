@@ -38,6 +38,14 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
 .three div{flex:1 1 200px;border:2px solid #cbd5e1;border-radius:12px;padding:8px 12px;background:#fff;font-size:1.05rem}
 .three b{color:#be185d}
 .b-hx{background:#dcfce7}
+.ie{background:#f0fdf4;border:2px solid #86efac;border-radius:12px;padding:8px 14px;margin:10px 0}
+.ie-in{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:1.1rem;font-weight:700;margin:0 0 6px}
+.ie-in input[type=range]{width:240px;vertical-align:middle}
+.ie-in b{display:inline-block;min-width:2.6em;text-align:center;background:#fff;border:1px solid #86efac;border-radius:8px;padding:0 6px}
+.ie-in input[type=number]{font:inherit;width:4em;text-align:center;padding:2px 6px;border:2px solid #86efac;border-radius:8px;background:#fff8ec}
+.ie .b.dim{opacity:.3}
+.ie .b.go-on{outline:4px solid #16a34a;outline-offset:2px}
+.ie-out{margin:8px 0 0;font-size:1.15rem;font-weight:700;color:#14532d}
 .blist{margin:0}.blist dt{margin:8px 0 0;font-weight:700}.blist dd{margin:2px 0 0 4px;font-size:1.02rem;color:#334155}
 </style>
 </head>
@@ -56,27 +64,28 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
   </div>
   <aside class="t t-head"><details><summary>老師說明：這節的坎、準備、時間軸、卡關處理、待確認（點一下展開／收合）</summary>
     <h4>這節的一個坎</h4>
-    <p>一顆感測器只知道「現在亮不亮」，不知道「線在左邊還是右邊」。所以車子要<b>站在黑線的邊緣</b>：偏進黑就往右修、偏到白就往左修（開關式循線，只有兩種動作）。官方 Competition Ready 第 3 課「訓練營 3：巡線行駛」只給程式（用「顏色是黑色嗎」），<b>沒有教反射光、門檻、為什麼站邊緣</b>，這三件是我們自己補的：第 4～5 步量反射光與門檻，第 7 步講邊緣，第 9 步把官方的「顏色」換成「反射光＜門檻」。本節<b>不教 PID／比例控制</b>。</p>
+    <p>一顆感測器只知道「現在亮不亮」，不知道「線在左邊還是右邊」。所以車子要<b>站在黑線的邊緣</b>：偏進黑就往右修、偏到白就往左修（開關式循線，只有兩種動作）。官方 Competition Ready 第 3 課「訓練營 3：巡線行駛」只給程式（用「顏色是黑色嗎」），<b>沒有教反射光、門檻、為什麼站邊緣</b>，這三件是我們自己補的：第 4 步講感測器原理與反射光，第 5 步量數字、<b>學生自己算門檻（工具不給答案，跑車時再自己調）</b>，第 7 步講邊緣，第 8 步<b>教「如果…那麼…否則」</b>，第 10 步把官方的「顏色」換成「反射光＜門檻」。本節<b>不教 PID／比例控制</b>。</p>
     <h4>開頭複習：走正方形（5 分）</h4>
-    <p>用上一節<b>自己試出的直角圈數</b>（本頁自動帶入，要同一台電腦、同一個身分才讀得到；讀不到會顯示「上一節找到的數字」，頁面寫了「找不到先填 0.5」）。重點不是重教，是把「重複」和「轉彎」喚回來，並接到今天的動機：只數圈數會越走越偏，所以今天讓車子用感測器看地板。5 分鐘內做完，不做陀螺儀版。</p>
+    <p>請學生<b>憑記憶或翻上一節的筆記，自己填</b>上一節試出的直角圈數（不自動帶入，回想也是複習；找不到先填 0.5）。重點不是重教，是把「重複」和「轉彎」喚回來，並接到今天的動機：只數圈數會越走越偏，所以今天讓車子用感測器看地板。5 分鐘內做完，不做陀螺儀版。</p>
     <h4>上課前一天一定要做</h4>
     <ul>
       <li><b>兩台車的感測器建議老師前一天先裝好</b>（官方「顏色感測器」模組 4 步）並拍照；第 3 步學生只檢查「插 B、鏡頭朝下、不卡線」，若時間夠才讓學生自己照官方步驟裝。備案支架也先做好。兩台主機先<b>充好電、先配對好藍牙</b>。</li>
       <li><b>用真車完整走一遍本頁</b>：先裝感測器（官方「顏色感測器」模組 4 步，裝在車頭左前角、鏡頭朝下）、插 B；量白紙／黑線／邊緣的反射光數字；官方程式（30 %、右:50／左:-50）在跑道上跑一圈；再換反射光版。把<b>真實數字</b>寫回下面「待確認」並改學生頁。</li>
-      <li><b>跑道與量測卡</b>：<a href="跑道_A4x9.pdf" target="_blank" rel="noopener">跑道 A4 九張拼接（PDF）</a>、<a href="跑道_A3x4.pdf" target="_blank" rel="noopener">跑道 A3 四張拼接（PDF）</a>、<a href="量測卡_A4.pdf" target="_blank" rel="noopener">量測卡（PDF）</a>。列印選「實際大小 100 %」，<b>不要選「符合頁面」</b>；第一張左上角有 10 公分尺，印出來要量得剛好 10 公分。每隊一份跑道、一張量測卡。黑白列印，建議霧面紙（亮面碳粉可能反光，待真機確認）。</li>
-      <li><b>跑道固定</b>：<b>前一天貼好</b>（重疊區用口紅膠、整張貼在厚紙板上，紙不能翹起，接縫錯位小於 1 公釐）；上課現場不拼。另備一張單張量測卡。十字對位記號是否避開黑線，真機再確認。（L03 記錄「沒有膠帶」，若有紙膠帶可貼背面。）每隊桌面約 90×60 公分，下一節還要保存。</li>
+      <li><b>跑道與量測卡</b>：<a href="跑道_A4x4.pdf" target="_blank" rel="noopener">跑道 A4 四張拼接（PDF，2×2，拼好 53×36 公分；第 1 頁是拼貼說明）</a>、<a href="量測卡_A4.pdf" target="_blank" rel="noopener">量測卡（PDF）</a>。列印選「實際大小 100 %」，<b>不要選「符合頁面」</b>；第一張左上角有 10 公分尺，印出來要量得剛好 10 公分。每隊一份跑道、一張量測卡。黑白列印，建議霧面紙（亮面碳粉可能反光，待真機確認）。</li>
+      <li><b>跑道固定</b>：<b>前一天貼好</b>（重疊區用口紅膠、整張貼在厚紙板上，紙不能翹起，接縫錯位小於 1 公釐）；上課現場不拼。另備一張單張量測卡。十字對位記號是否避開黑線，真機再確認。（L03 記錄「沒有膠帶」，若有紙膠帶可貼背面。）每隊桌面約 60×45 公分，下一節還要保存。</li>
       <li>事先截好<b>主控面板</b>（接口 B 切到「反射」）的圖，補進第 5 步；也備好一張排好程式的截圖，排得慢的人照著抄。</li>
       <li>每隊一顆顏色感測器（套件裡只有一顆）、車子（上一節整台）、尺。</li>
       <li>連線建議用<b>藍牙</b>（循線要放在地上跑，USB 線會拖車）；量反射光時車不動，用 USB 也可以。</li>
       <li>本節沒有任何聲音。</li>
     </ul>
     <h4>時間軸（分鐘）</h4>
-    <p>領箱 0–3 → 複習走正方形 3–8 → 裝感測器 8–12 → 反射光說明 12–15 → 量一量 15–21 → 反射光測驗 21–23 → 循線說明 23–26 → 官方程式 26–32 → 反射光版 32–36 → 循線測驗 36–38 → 一次改一個 38–46 → 出場題 46–48 → 收拾 48–50。</p>
-    <p><b>檢查點與落後怎麼辦</b>：第 12 分鐘感測器裝好插 B（落後：老師直接幫忙裝或發預裝好的）；第 21 分鐘三個數字量好（落後：邊緣那格由老師示範）；第 32 分鐘官方程式在跑道上走過一次（落後：第 8、9 步合併，直接排反射光版，顏色版由老師示範）。</p>
+    <p>領箱 0–3 → 複習走正方形 3–8 → 裝感測器 8–11 → 反射光說明（含原理）11–14 → 量一量 14–20 → 反射光測驗 20–22 → 循線說明 22–25 → 如果…否則 25–29 → 官方程式 29–34 → 反射光版 34–38 → 循線測驗 38–40 → 一次改一個 40–46 → 出場題 46–48 → 收拾 48–50。</p>
+    <p><b>檢查點與落後怎麼辦</b>：第 11 分鐘感測器裝好插 B（落後：老師直接幫忙裝或發預裝好的）；第 20 分鐘三個數字量好（落後：邊緣那格由老師示範）；第 34 分鐘官方程式在跑道上走過一次（落後：第 9、10 步合併，直接排反射光版，顏色版由老師示範）。</p>
     <h4>時間不夠時的砍法（照順序砍，被砍的下一節開頭補）</h4>
     <ol>
-      <li>第 11 步只做 2 次調整，不做進階。</li>
-      <li>第 8、9 步合併：學生直接照第 9 步的完整積木圖排「反射光版」（圖上是整段程式），顏色版（第 8 步）由老師投影示範 1 分鐘。第 9 步給 8 分。</li>
+      <li>第 12 步只做 2 次調整，不做進階。</li>
+      <li>第 8 步「如果…否則」只做拉桿，不做先猜。</li>
+      <li>第 9、10 步合併：學生直接照第 10 步的完整積木圖排「反射光版」，顏色版（第 9 步）由老師投影示範 1 分鐘。第 10 步給 8 分。</li>
       <li>第 5 步只量白和黑，邊緣由老師示範。</li>
       <li>出場題只做第 1 題。</li>
       <li>到第 47 分鐘還沒做完，直接點「收拾」（收拾永遠可以點）。</li>
@@ -98,7 +107,7 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
       <li>App 主控面板切到「反射」的位置（量反射光要用；請上課前截圖放進第 5 步）。</li>
       <li>列印紙上白、黑、邊緣的實際數字；白黑差夠不夠。</li>
       <li>官方 30 %、±50 在 2 公分線、急彎半徑 13 公分能不能跑過；一圈幾秒。</li>
-      <li>顏色版和反射光版在真車上的差別（第 9 步先猜的揭曉，不寫定論）。</li>
+      <li>顏色版和反射光版在真車上的差別（第 10 步先猜的揭曉，不寫定論）。</li>
       <li>簡中 App 的「等待直到」那塊只寫「等待」；停止程式能不能用主機中間鍵；▶ 之後按主機右鍵是否立即出發。</li>
       <li>車頭 E 位置的零件是什麼、會不會擋到感測器。</li>
       <li>spike-sim 有「循線」場地，可當沒有跑道時的備案或回家練習（積木字和官方不同、預設接口和我們的車不同）：<a href="https://boyinslps.github.io/robot-quest/spike-sim/" target="_blank" rel="noopener">SPIKE 模擬器</a>。</li>
@@ -131,13 +140,15 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
   <div class="two">
     <div>
       <ol class="steps-do">
-        <li>照右邊的圖排積木。<b>轉直角的圈數</b>用你們上一節試出來的數字（找不到就先填 0.5，再調）。</li>
+        <li>先想一想：上一節你們試出來，轉直角要輪子轉<b>幾圈</b>？<b>自己填</b>在下面（想不起來就翻筆記，找不到先填 0.5）。</li>
+        <li>照右邊的圖排積木，圈數用你們填的數字。</li>
         <li>車子放在量測卡的「起點框」，車頭對準箭頭，按 ▶。</li>
         <li>看車子走完，離起點多遠，填下面。</li>
       </ol>
+      <p class="say">我們的直角圈數：<input type="number" step="0.01" data-key="sq.rot" aria-label="轉直角用的圈數" style="font:inherit;width:5em;text-align:center;padding:2px 6px;border:2px solid #fde047;border-radius:8px;background:#fefce8"> 圈</p>
     </div>
     <div>
-      <div class="blkstack"><span class="b b-ev hat">當程式啟動時</span><span class="b b-move">將運轉電機設置為 <i class="m">C+D</i></span><span class="b b-move">將運動速度設置為 <i>50</i> %</span><span class="b b-move">將電機旋轉一圈設置為 <i>你們量的數字</i> 厘米</span><span class="b b-ctl b-c">重複 <i>4</i> 次<span class="in"><span class="b b-move"><i class="m">↑</i> 移動 <i>20</i> <i class="m">厘米</i></span><span class="b b-move">向 <i class="m">右:100</i> 移動 <i class="x"><span data-from="L04:sq.rot" data-empty="上一節找到的數字"></span></i> <i class="m">圈</i></span></span><span class="end"></span></span></div>
+      <div class="blkstack"><span class="b b-ev hat">當程式啟動時</span><span class="b b-move">將運轉電機設置為 <i class="m">C+D</i></span><span class="b b-move">將運動速度設置為 <i>50</i> %</span><span class="b b-move">將電機旋轉一圈設置為 <i>你們量的數字</i> 厘米</span><span class="b b-ctl b-c">重複 <i>4</i> 次<span class="in"><span class="b b-move"><i class="m">↑</i> 移動 <i>20</i> <i class="m">厘米</i></span><span class="b b-move">向 <i class="m">右:100</i> 移動 <i class="x"><span data-mirror="sq.rot" data-empty="？"></span></i> <i class="m">圈</i></span></span><span class="end"></span></span></div>
     </div>
   </div>
   <p class="say">車子走完，離起點？</p>
@@ -146,11 +157,11 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
     <label class="chk"><input type="checkbox" data-key="sq.c1"><span>四個邊都有走到，每個邊走 20 公分</span></label>
   </div>
   <p class="signnote">這種方法是靠「輪子轉幾圈」算出來的：地板滑一點，車頭就差一點，<b>越走越偏</b>。今天要讓車子<b>用感測器看地板，自己修正</b>。</p>
-  <div class="t"><h4>講法</h4><p>「這是上一節的，三分鐘排好就跑。正方形每一邊要做哪兩件事？放進重複裡。」最後念出橋接那句：只靠數圈數會越走越偏，今天用感測器看地板、自己修正。</p><h4>卡點</h4><ul><li>重複裡只放了一塊：問「正方形每一邊要做哪兩件事？」</li><li>圈數沒帶出來（顯示「上一節找到的數字」）：先填 0.5 試，再調。</li><li>車往左轉：轉向值是不是「左:」。</li><li>不重教：排不出來就讓同隊的人指出。</li></ul></div>
+  <div class="t"><h4>講法</h4><p>「這是上一節的，三分鐘排好就跑。先自己想：直角要轉幾圈？」最後念出橋接那句：只靠數圈數會越走越偏，今天用感測器看地板、自己修正。</p><h4>卡點</h4><ul><li>想不起來圈數：翻上一節的筆記；找不到先填 0.5，再調。</li><li>重複裡只放了一塊：問「正方形每一邊要做哪兩件事？」</li><li>車往左轉：轉向值是不是「左:」。</li><li>不重教：排不出來就讓同隊的人指出。</li></ul></div>
 </section>
 
 <!-- ========== 3 裝感測器 ========== -->
-<section class="step" data-type="task" data-part="顏色感測器" data-sub="裝上車" data-title="把顏色感測器裝到車頭" data-min="4" data-color="#e07a00">
+<section class="step" data-type="task" data-part="顏色感測器" data-sub="裝上車" data-title="把顏色感測器裝到車頭" data-min="3" data-color="#e07a00">
   <p class="goal">照官方手冊，只做「顏色感測器」那 4 步，裝到車頭，插 <b>B</b>。</p>
   <div class="two">
     <div>
@@ -206,10 +217,33 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
   <div class="t"><h4>講法</h4><p>（若老師已預先裝好：這一步只做檢查——插 B、鏡頭朝下、手推不卡線。）「只做官方的『顏色感測器』四步，裝在車頭左前面，鏡頭朝地板。插 B，程式也選 B。」</p><h4>卡點</h4><ul><li>4 步模組接不上 L03 的車（待真機）：備案是用 1 根長樑＋2 個銷，把感測器固定在車頭、鏡頭朝下、離地約 1 公分。請上課前一天先裝一台。</li><li>車頭 E 位置那個零件不用拆；若它擋到感測器，把感測器移到車頭另一側，並讓學生知道「黑線要放在感測器那一側」。</li><li>連線建議用藍牙，之後車子要跑，USB 線會拖車。</li><li>官方連結點進去找不到「搭建」：改用「打開搭建手冊」。</li></ul></div>
 </section>
 
-<!-- ========== 4 反射光說明 ========== -->
-<section class="step" data-type="intro" data-part="顏色感測器" data-sub="說明" data-title="反射光：地板有多亮" data-min="3" data-color="#e07a00">
-  <p class="goal">顏色感測器會自己打光，看地板<b>多亮</b>。這個數字叫<b>反射光</b>，從 0（暗）到 100（亮）。</p>
-  <p>白紙很亮，數字<b>大</b>；黑線很暗，數字<b>小</b>。感測器停在黑白交界，一半黑一半白，數字就在<b>中間</b>。等一下要選一個<b>門檻</b>（分黑和白的分界數字）。</p>
+<!-- ========== 4 反射光說明（含原理）========== -->
+<section class="step" data-type="intro" data-part="顏色感測器" data-sub="說明" data-title="顏色感測器怎麼看地板：反射光" data-min="3" data-color="#e07a00">
+  <p class="goal">顏色感測器底部有一個<b>小燈</b>和一個<b>偵測器</b>：小燈照向地板，偵測器量<b>有多少光反射回來</b>。</p>
+  <svg class="fig" viewBox="0 0 520 210" width="520" role="img" aria-label="感測器原理：小燈照向地板，白紙反射回來的光多，黑線反射回來的光少">
+    <g>
+      <rect x="60" y="10" width="140" height="44" rx="8" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+      <circle cx="95" cy="32" r="9" fill="#fde047" stroke="#ca8a04" stroke-width="2"/><text x="95" y="72" font-size="12" text-anchor="middle" fill="#92400e" font-weight="700">小燈</text>
+      <rect x="150" y="22" width="20" height="20" rx="4" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/><text x="160" y="72" font-size="12" text-anchor="middle" fill="#1d4ed8" font-weight="700">偵測器</text>
+      <path d="M95 58 L95 126 M89 118 L95 130 L101 118" stroke="#ca8a04" stroke-width="3" fill="none"/>
+      <path d="M150 126 L150 62 M144 70 L150 58 L156 70 M170 126 L170 62 M164 70 L170 58 L176 70 M160 126 L160 62" stroke="#2563eb" stroke-width="4" fill="none"/>
+      <rect x="40" y="132" width="180" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+      <text x="130" y="178" font-size="14" text-anchor="middle" fill="#334155" font-weight="700">白紙：光反射回來很多</text>
+      <text x="130" y="196" font-size="13" text-anchor="middle" fill="#334155">數字大</text>
+    </g>
+    <g>
+      <rect x="320" y="10" width="140" height="44" rx="8" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+      <circle cx="355" cy="32" r="9" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+      <rect x="410" y="22" width="20" height="20" rx="4" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+      <path d="M355 58 L355 126 M349 118 L355 130 L361 118" stroke="#ca8a04" stroke-width="3" fill="none"/>
+      <path d="M420 126 L420 62 M414 70 L420 58 L426 70" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+      <rect x="300" y="132" width="180" height="26" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
+      <text x="390" y="178" font-size="14" text-anchor="middle" fill="#334155" font-weight="700">黑線：光被吃掉，反射回來很少</text>
+      <text x="390" y="196" font-size="13" text-anchor="middle" fill="#334155">數字小</text>
+    </g>
+  </svg>
+  <p>偵測器量到的光有多少，就是<b>反射光</b>，從 0（暗）到 100（亮）。感測器停在黑白交界，一半黑一半白，數字就在<b>中間</b>。等一下要選一個<b>門檻</b>（分黑和白的分界數字）。</p>
+  <p class="signnote">App 還有「顏色」「紅」「綠」「藍」這幾種模式：是分別量紅、綠、藍光反射回來多少，再用來判斷顏色。今天只用「反射光」，只看<b>亮不亮</b>。</p>
   <svg class="fig" viewBox="0 0 520 140" width="520" role="img" aria-label="三格俯視：光點在白紙上、壓在黑線邊緣一半一半、整個在黑線上，下面橫條由長到短">
     <g>
       <rect x="10" y="10" width="150" height="80" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/><circle cx="85" cy="50" r="18" fill="#fde68a" stroke="#ca8a04" stroke-width="2"/>
@@ -231,12 +265,12 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
     <div class="blkcard"><span class="b b-sen">B 反射光</span><p class="bk-zh">「反射光」：現在多亮（一個數字）</p><p class="bk-en">English：reflected light（App 寫「反射光」）</p></div>
     <div class="blkcard"><span class="b b-sen">B 反射光 &lt; <i>50</i> % 嗎？</span><p class="bk-zh">亮度比 50 小嗎？（是／不是）</p><p class="bk-en">English：reflection &lt; 50 % ?（App 寫「反射是否 &lt; 50%？」）</p></div>
   </div>
-  <div class="t"><h4>講法</h4><p>「反射光不是顏色。顏色是猜黑、紅、黃；反射光只看亮不亮，是一個數字。白亮、黑暗，邊緣在中間。」</p><h4>備註</h4><p>圖上不寫具體數字，真機數字下一頁自己量。</p></div>
+  <div class="t"><h4>講法</h4><p>「感測器底下有一顆小燈，照地板；旁邊的偵測器看有多少光彈回來。白紙彈回來多，黑色把光吃掉，彈回來少。數字就是彈回來的量。」</p><h4>官方怎麼說</h4><p>官方積木說明：「反射光」報告反射回顏色感測器的光線的當前值（0～100）。小燈與偵測器的數量與位置官方說明沒有細寫，頁面圖只畫示意，不寫實際零件。</p><h4>備註</h4><p>圖上不寫具體數字，真機數字下一頁自己量。反射光不是顏色：顏色是猜黑、紅、黃；反射光只看亮不亮，是一個數字。</p></div>
 </section>
 
 <!-- ========== 5 量一量 ========== -->
 <section class="step" data-type="task" data-part="顏色感測器" data-sub="量一量" data-title="動手：量白紙、黑線、邊緣" data-min="6" data-color="#e07a00">
-  <p class="goal">用官方 App 的<b>主控面板</b>，量白紙、黑線、邊緣的數字，再<b>自己決定門檻</b>。</p>
+  <p class="goal">用官方 App 的<b>主控面板</b>，量白紙、黑線、邊緣的數字，再<b>自己算門檻</b>。跑車時不順，可以回來調。</p>
   <div class="two">
     <div>
       <div class="guess" data-key="g.rf"><p class="guess-q">先猜：白紙會量到多少？</p><div class="guess-opts"><button type="button" data-v="zero">接近 0</button><button type="button" data-v="mid">接近 50</button><button type="button" data-v="hundred">接近 100</button></div><div class="guess-after" hidden>量完再回來看。<button class="guess-reveal" type="button">看看為什麼</button></div><div class="guess-why" hidden>白紙通常比黑線大很多，但每張紙、每台車、教室的燈光都不一樣，所以要自己量，不能照猜的。</div></div>
@@ -245,7 +279,7 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
         <li><b>車子不要動</b>，感測器對準量測卡的「<b>白</b>」，讀數字，填「白紙」。</li>
         <li>換到「<b>黑</b>」那格，填「黑線」。</li>
         <li>換到「<b>邊緣</b>」那格（一半黑一半白），填「邊緣」。</li>
-        <li>看白和黑的中間，<b>自己填門檻</b>。</li>
+        <li>看白和黑的中間，<b>自己算一個門檻</b>填進去（跑車時不順，可以回來改）。</li>
       </ol>
       <details class="signnote"><summary>找不到「反射」？用這支程式，看主機燈陣上的數字</summary>
         <div class="blkstack"><span class="b b-ev hat">當程式啟動時</span><span class="b b-ctl b-c">重複無限次<span class="in"><span class="b b-light">寫入 <i class="hx">B 反射光</i></span><span class="b b-ctl">等待 <i>1</i> 秒</span></span><span class="end"></span></span></div>
@@ -257,19 +291,19 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
         <tr><td><b>白紙</b></td><td><input type="number" step="1" data-key="rf.w" id="rf-w" aria-label="白紙的反射光"></td></tr>
         <tr><td><b>黑線</b></td><td><input type="number" step="1" data-key="rf.b" id="rf-b" aria-label="黑線的反射光"></td></tr>
         <tr><td><b>邊緣</b></td><td><input type="number" step="1" data-key="rf.e" id="rf-e" aria-label="邊緣的反射光"></td></tr>
-        <tr><td><b>我的門檻</b></td><td><input type="number" step="1" data-key="rf.thr" id="rf-thr" aria-label="我的門檻"></td></tr>
+        <tr><td><b>我的門檻</b><br><small>（自己算、可以再調）</small></td><td><input type="number" step="1" data-key="rf.thr" id="rf-thr" aria-label="我的門檻"></td></tr>
       </table>
       <div class="thr">
         <svg id="thr-svg" viewBox="0 0 420 64" role="img" aria-label="0 到 100 的橫條，標出白紙、黑線、邊緣和門檻的位置"></svg>
-        <p id="thr-t">先填白紙和黑線的數字，再自己填門檻。</p>
+        <p id="thr-t">先填白紙和黑線的數字，再自己算門檻。</p>
       </div>
     </div>
   </div>
   <div class="checklist">
-    <label class="chk"><input type="checkbox" data-key="rf.c1"><span>四個數字都填了，白紙比黑線大，門檻在兩個數字中間</span></label>
+    <label class="chk"><input type="checkbox" data-key="rf.c1"><span>四個數字都填了，白紙比黑線大，門檻是自己算的</span></label>
   </div>
   <p class="adv"><b>進階</b>　拿一張彩色紙或手掌放在感測器下面，數字變成多少？</p>
-  <div class="t"><h4>講法</h4><p>「感測器看不到黑和白，它只給一個數字。我們量出白、量出黑，<b>自己決定門檻</b>，工具只幫你驗算。」「邊緣那格的數字，就是車子要走的位置：反射光等於門檻的地方。」</p><h4>卡點</h4><ul><li>找不到「反射」：主控面板上點接口 B 的數字，可以切換「顏色／反射／紅／綠／藍」（實際位置待真機截圖，上課前請補圖）。找不到就用「找不到反射？」那支程式。</li><li>數字一直跳：車子放穩、手別遮住感測器。量的時候<b>車子不要拿起來</b>，把量測卡抽動，高度才不會變。</li><li>白黑差不到 30：感測器離地太高，或紙反光，回報老師。</li><li>藍牙已連好，全程不換 USB（量測和跑車都用同一個連線）。</li></ul></div>
+  <div class="t"><h4>講法</h4><p>「感測器看不到黑和白，它只給一個數字。我們量出白、量出黑，<b>自己算門檻</b>。工具只畫圖、不給答案；跑車時不順，就回來調這個數字。」「邊緣那格的數字，就是車子要走的位置：反射光等於門檻的地方。」</p><h4>卡點</h4><ul><li>找不到「反射」：主控面板上點接口 B 的數字，可以切換「顏色／反射／紅／綠／藍」（實際位置待真機截圖，上課前請補圖）。找不到就用「找不到反射？」那支程式。</li><li>數字一直跳：車子放穩、手別遮住感測器。量的時候<b>車子不要拿起來</b>，把量測卡抽動，高度才不會變。</li><li>白黑差不到 30：感測器離地太高，或紙反光，回報老師。</li><li>藍牙已連好，全程不換 USB（量測和跑車都用同一個連線）。</li></ul></div>
 </section>
 
 <!-- ========== 6 反射光小測驗 ========== -->
@@ -321,11 +355,34 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
     </svg><figcaption><b>站在中央</b>：偏出去不管往哪一邊，看到的都是白，不知道該往哪邊修。</figcaption></figure>
   </div>
   <div class="daily"><b>生活中的例子</b>　閉著眼睛，一隻手沿著走廊的牆走：手摸到牆就往外一點，摸不到牆就往內一點。</div>
-  <div class="t"><h4>講法</h4><p>「為什麼站邊緣？問大家：感測器站黑線正中間，偏出去看到白，是偏左還是偏右？」「看到黑往右、看到白往左：這叫開關式循線，只有兩種動作。比賽隊伍會用更平順的方法，之後再說。」程式在第 9 步才看，這一頁只講概念。</p><h4>備註</h4><p>黑→右是官方的寫法，感測器走在黑線的<b>右邊緣</b>。若要走左邊緣，兩個轉向值的正負對調（第 11 步進階）。「B 反射光 &lt; 門檻」在官方 App 寫「反射是否 &lt; ○ %？」。</p></div>
+  <div class="t"><h4>講法</h4><p>「為什麼站邊緣？問大家：感測器站黑線正中間，偏出去看到白，是偏左還是偏右？」「看到黑往右、看到白往左：這叫開關式循線，只有兩種動作。比賽隊伍會用更平順的方法，之後再說。」積木在下一頁才看，這一頁只講概念。</p><h4>備註</h4><p>黑→右是官方的寫法，感測器走在黑線的<b>右邊緣</b>。若要走左邊緣，兩個轉向值的正負對調（第 12 步進階）。「B 反射光 &lt; 門檻」在官方 App 寫「反射是否 &lt; ○ %？」。</p></div>
+</section>
+
+<!-- ========== 8b 如果…否則 ========== -->
+<section class="step" data-type="task" data-part="循線" data-sub="如果否則" data-title="如果…那麼…否則：兩條路選一條" data-min="4" data-color="#16a34a">
+  <p class="goal">程式要<b>做選擇</b>：<b>如果</b>怎麼樣，<b>那麼</b>做一件事；<b>否則</b>做另一件事。</p>
+  <div class="daily"><b>生活中的例子</b>　如果下雨，那麼帶傘；否則戴帽子。每天只會走<b>其中一條路</b>，不會兩個都做。</div>
+  <dl class="blist">
+    <dt>① 如果 〈…嗎？〉</dt><dd>六角形的那一塊叫「<b>條件</b>」，答案只有「<b>是</b>」或「<b>不是</b>」。</dd>
+    <dt>② 那麼</dt><dd>條件是「<b>是</b>」，做這一格裡的積木。</dd>
+    <dt>③ 否則</dt><dd>條件是「<b>不是</b>」，做這一格裡的積木。</dd>
+  </dl>
+  <p class="say">拉拉看：改反射光，看程式走哪一條路。</p>
+  <div class="ie">
+    <p class="ie-in"><span>反射光 <input id="ie-v" type="range" min="0" max="100" step="1" value="80" aria-label="反射光"> <b id="ie-vn">80</b></span><span>門檻 <input id="ie-t" type="number" min="0" max="100" step="1" value="50" aria-label="門檻"></span></p>
+    <div class="blkstack"><span class="b b-ctl b-c">如果 <i class="hx">B 反射光 &lt; <span id="ie-tn">50</span> % 嗎？</i> 那麼<span class="in"><span class="b b-move" id="ie-then">開始向 <i class="m">右:50</i> 移動</span></span><span class="mid">否則</span><span class="in"><span class="b b-move" id="ie-else">開始向 <i class="m">左:-50</i> 移動</span></span><span class="end"></span></span></div>
+    <p class="ie-out" id="ie-out" aria-live="polite"></p>
+  </div>
+  <div class="guess" data-key="g.ie"><p class="guess-q">先猜：反射光是 80，門檻是 50，會走哪一條？</p><div class="guess-opts"><button type="button" data-v="then">那麼：開始向 右:50 移動</button><button type="button" data-v="else">否則：開始向 左:-50 移動</button></div><div class="guess-after" hidden>拉拉看再回來看。<button class="guess-reveal" type="button">看看為什麼</button></div><div class="guess-why" hidden>80 不小於 50，條件「反射光 &lt; 50」的答案是「不是」，所以走「否則」：往左。</div></div>
+  <p class="signnote">把這一塊放進「<b>重複無限次</b>」裡，程式就會<b>一直檢查、一直選</b>。車子循線就是這樣左右擺動前進。</p>
+  <div class="checklist">
+    <label class="chk"><input type="checkbox" data-key="ie.c1"><span>我把反射光拉到比門檻小、比門檻大，兩條路都看過了</span></label>
+  </div>
+  <div class="t"><h4>講法</h4><p>「如果…那麼…否則，兩條路只走一條。條件是六角形，答案只有是或不是。」拉桿由學生自己拉：比門檻小，條件是「是」走「那麼」（看到黑，往右）；比門檻大，走「否則」（看到白，往左）。</p><h4>卡點</h4><ul><li>以為兩個都會做：拉到 20 和 80，看亮起來的是哪一個。</li><li>「小於」搞反：反射光比門檻小，條件才是「是」。</li><li>這一頁沒有車子，只是拉桿；真正的積木在下一頁排。</li></ul></div>
 </section>
 
 <!-- ========== 8 官方程式 ========== -->
-<section class="step" data-type="task" data-part="循線" data-sub="官方程式" data-title="動手：照官方程式沿線走" data-min="6" data-color="#16a34a">
+<section class="step" data-type="task" data-part="循線" data-sub="官方程式" data-title="動手：照官方程式沿線走" data-min="5" data-color="#16a34a">
   <p class="goal">照官方第 3 課的程式排，把車放在跑道上，按<b>主機右鍵</b>出發。</p>
   <div class="two">
     <div>
@@ -377,7 +434,7 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
         <li>「？」填你們的門檻：<span class="mine"><span data-mirror="rf.thr" data-empty="第 5 步填的數字"></span></span></li>
         <li><b>只換這一塊</b>，其他不動。按 ▶，放在起點，按主機右鍵，看車子怎麼走。</li>
       </ol>
-      <p class="signnote">這一頁也可以直接照右邊的整排積木從頭排（用在跳過上一步的時候）。</p>
+      <p class="signnote">門檻是你們自己算的，跑起來不順，就回來改它。這一頁也可以直接照右邊的整排積木從頭排（用在跳過上一步的時候）。</p>
       <div class="guess" data-key="g.rf2"><p class="guess-q">先猜：換成反射光，車子會？</p><div class="guess-opts"><button type="button" data-v="better">走得更穩</button><button type="button" data-v="same">差不多</button><button type="button" data-v="worse">更差</button></div><div class="guess-after" hidden>跑完再回來看。<button class="guess-reveal" type="button">看看為什麼</button></div><div class="guess-why" hidden>換成反射光，黑白的分界由你們決定，換紙或換燈光都能自己調。車子有沒有比較穩，看你們自己跑出來的結果。</div></div>
     </div>
     <div>
@@ -407,9 +464,9 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
       <button type="button" data-ok="1" data-fb="站在邊緣，偏進黑或偏到白，數字都會變，車子才知道往哪邊修。">黑線的邊緣（一半黑、一半白）</button>
       <button type="button" data-fb="站中央，往上偏、往下偏都會看到白，車子不知道往哪邊修。">黑線正中央</button>
       <button type="button" data-fb="一直看到白，車子只會一直往同一邊轉。">離線很遠的白紙上</button></div><p class="fb" hidden></p></div>
-    <div class="q" data-key="lq2"><p class="q-t">2. 程式是「如果 反射光 &lt; 門檻 那麼 向右，否則 向左」。感測器看到<b>白紙</b>時，車子會？</p><div class="opts">
-      <button type="button" data-ok="1" data-fb="白紙數字大，不小於門檻，所以做「否則」：往左。">往左轉，回到線上</button>
-      <button type="button" data-fb="往右是看到黑（數字小）的時候。">往右轉</button>
+    <div class="q" data-key="lq2"><p class="q-t">2. 程式是「如果 反射光 &lt; 門檻 那麼 向右，否則 向左」。反射光是 <b>20</b>、門檻是 <b>50</b>，車子會？</p><div class="opts">
+      <button type="button" data-ok="1" data-fb="20 小於 50，條件是「是」，走「那麼」：往右（看到黑，要往右修出來）。">往右轉，離開黑線</button>
+      <button type="button" data-fb="往左是「否則」，反射光不小於門檻的時候才走。">往左轉</button>
       <button type="button" data-fb="程式裡沒有停止，兩種情況都會繼續走。">停下來</button></div><p class="fb" hidden></p></div>
     <div class="q" data-key="lq3"><p class="q-t">3. 為什麼要放「重複無限次」？</p><div class="opts">
       <button type="button" data-ok="1" data-fb="沒有重複，程式只檢查一次，之後就一直往同一邊轉。">要一直檢查、一直修正</button>
@@ -421,11 +478,11 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
       <button type="button" data-fb="三個同時變，不能判斷是門檻的功勞。">知道，是門檻</button></div><p class="fb" hidden></p></div>
     <p class="quiz-state"></p>
   </div>
-  <div class="t"><h4>講法</h4><p>「站邊緣、看到黑往右、看到白往左、一直重複、一次只改一個。」</p><h4>參考答案</h4><p>1：邊緣。2：往左轉。3：要一直檢查。4：不知道，要一次只改一個。</p></div>
+  <div class="t"><h4>講法</h4><p>「站邊緣、看到黑往右、看到白往左、一直重複、一次只改一個。」</p><h4>參考答案</h4><p>1：邊緣。2：往右轉。3：要一直檢查。4：不知道，要一次只改一個。</p></div>
 </section>
 
 <!-- ========== 11 一次改一個 ========== -->
-<section class="step" data-type="task" data-part="調一調" data-sub="一次改一個" data-title="抖動、脫線：一次只改一個" data-min="8" data-color="#7c3aed">
+<section class="step" data-type="task" data-part="調一調" data-sub="一次改一個" data-title="抖動、脫線：一次只改一個" data-min="6" data-color="#7c3aed">
   <p class="goal">讓車子跑完整圈不脫線。每次<b>只改一個</b>，記下結果。</p>
   <div class="three">
     <div><b>速度</b>　太快，彎道來不及修。</div>
@@ -441,7 +498,7 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
   <p class="signnote">車子會一直左右抖，是這種循線的本性：只有往左、往右兩種動作，一直在修正。抖可以<b>調小</b>，不會完全消失。更平順的方法以後再學。</p>
   <table class="rec">
     <tr><th>第幾次</th><th>改了哪一個</th><th>改成多少</th><th>結果</th></tr>
-    <tr><td>原本</td><td class="l" colspan="2">速度 30、轉向 ±50、門檻 <span class="mine"><span data-mirror="rf.thr" data-empty="（第 5 步的數字）"></span></span></td><td><span class="mine"><span data-mirror="rv.where" data-empty="（第 9 步的結果）"></span></span></td></tr>
+    <tr><td>原本</td><td class="l" colspan="2">速度 30、轉向 ±50、門檻 <span class="mine"><span data-mirror="rf.thr" data-empty="（第 5 步的數字）"></span></span></td><td><span class="mine"><span data-mirror="rv.where" data-empty="（第 10 步的結果）"></span></span></td></tr>
     <tr><td>1</td><td><select data-key="tu.k1"><option value=""></option><option>速度</option><option>轉向值</option><option>門檻</option></select></td><td><input type="number" step="any" data-key="tu.v1" aria-label="第 1 次改成多少"></td><td><select data-key="tu.r1"><option value=""></option><option>跑完一圈</option><option>直線出去</option><option>緩彎出去</option><option>急彎出去</option></select></td></tr>
     <tr><td>2</td><td><select data-key="tu.k2"><option value=""></option><option>速度</option><option>轉向值</option><option>門檻</option></select></td><td><input type="number" step="any" data-key="tu.v2" aria-label="第 2 次改成多少"></td><td><select data-key="tu.r2"><option value=""></option><option>跑完一圈</option><option>直線出去</option><option>緩彎出去</option><option>急彎出去</option></select></td></tr>
     <tr><td>3</td><td><select data-key="tu.k3" data-optional><option value=""></option><option>速度</option><option>轉向值</option><option>門檻</option></select></td><td><input type="number" step="any" data-key="tu.v3" data-optional aria-label="第 3 次改成多少"></td><td><select data-key="tu.r3" data-optional><option value=""></option><option>跑完一圈</option><option>直線出去</option><option>緩彎出去</option><option>急彎出去</option></select></td></tr>
@@ -492,7 +549,7 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
 <script src="../assets/firebase-config.js"></script>
 <script src="../assets/course.js?v=31"></script>
 <script>
-/* 門檻小工具：學生自己填門檻，這裡畫圖並驗算（白＋黑）÷2，不會幫他填。 */
+/* 門檻小工具：只畫圖，不給答案。學生自己算門檻、自己調。 */
 (function () {
   var w = document.getElementById('rf-w'), b = document.getElementById('rf-b'), e = document.getElementById('rf-e'), t = document.getElementById('rf-thr');
   var svg = document.getElementById('thr-svg'), msg = document.getElementById('thr-t');
@@ -513,23 +570,31 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
   }
   function update() {
     var W = num(w), B = num(b), E = e ? num(e) : null, T = num(t);
-    var parts = [];
-    if (W != null && B != null && W <= B) { msg.innerHTML = '<span class="bad">白紙的數字應該比黑線大，再量一次。</span>'; draw(); return; }
-    if (W == null || B == null) msg.textContent = '先填白紙和黑線的數字，再自己填門檻。';
-    else {
-      var mid = Math.round((W + B) / 2);
-      if (T == null) msg.textContent = '門檻要選在白和黑的中間。你的門檻填多少？';
-      else {
-        var d = Math.abs(T - mid);
-        msg.textContent = '（白 ＋ 黑）÷ 2 ＝ ' + mid + '。你的門檻是 ' + T + '，' + (d <= 5 ? '在中間附近，很好。' : '離中間差了 ' + d + '，再看看。');
-        if (E != null) msg.textContent += ' 邊緣量到 ' + E + '：車子要沿著「反射光等於門檻」的地方走，那就是邊緣。';
-      }
-    }
+    if (W != null && B != null && W <= B) msg.innerHTML = '<span class="bad">白紙的數字應該比黑線大，再量一次。</span>';
+    else if (W == null || B == null) msg.textContent = '先填白紙和黑線的數字，再自己算門檻。';
+    else if (T == null) msg.textContent = '門檻要選在白和黑的中間。你的門檻是多少？';
+    else msg.textContent = '你的門檻是 ' + T + (E != null ? '；邊緣量到 ' + E + '，差 ' + Math.abs(T - E) + '。' : '。') + '跑車不順，可以回來改。';
     draw();
   }
   [w, b, e, t].forEach(function (el) { if (el) el.addEventListener('input', update); });
   setTimeout(update, 400);
   draw();
+})();
+
+/* 如果…那麼…否則：拉桿看程式走哪一條路。 */
+(function () {
+  var v = document.getElementById('ie-v'), t = document.getElementById('ie-t');
+  if (!v || !t) return;
+  var vn = document.getElementById('ie-vn'), tn = document.getElementById('ie-tn'), th = document.getElementById('ie-then'), el = document.getElementById('ie-else'), out = document.getElementById('ie-out');
+  function go() {
+    var a = +v.value, b = +t.value; if (isNaN(b)) b = 50;
+    vn.textContent = a; tn.textContent = b;
+    var yes = a < b;
+    th.className = 'b b-move ' + (yes ? 'go-on' : 'dim');
+    el.className = 'b b-move ' + (yes ? 'dim' : 'go-on');
+    out.textContent = '反射光 ' + a + (yes ? ' ＜ ' : ' 不小於 ') + b + '，條件的答案是「' + (yes ? '是' : '不是') + '」→ 走「' + (yes ? '那麼：開始向 右:50 移動' : '否則：開始向 左:-50 移動') + '」。';
+  }
+  v.addEventListener('input', go); t.addEventListener('input', go); go();
 })();
 </script>
 </body>
