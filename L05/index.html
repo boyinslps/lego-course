@@ -106,7 +106,7 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
       <li>官方「顏色感測器」4 步模組能不能直接裝在 L03 的車上；感測器離地高度；線會不會碰到輪子。<b>裝不上的備案</b>：用 1 根長樑＋2 個銷把感測器固定在車頭、鏡頭朝下、離地約 1 公分（待真機）。</li>
       <li>App 主控面板切到「反射」的位置（量反射光要用；請上課前截圖放進第 5 步）。</li>
       <li>列印紙上白、黑、邊緣的實際數字；白黑差夠不夠。</li>
-      <li>官方 30 %、±50 在 2 公分線、急彎半徑 13 公分能不能跑過；一圈幾秒。</li>
+      <li>官方 30 %、±50 在 2 公分線、急彎半徑 11 公分能不能跑過；一圈幾秒（模擬器約 17 秒，無雜訊）。</li>
       <li>顏色版和反射光版在真車上的差別（第 10 步先猜的揭曉，不寫定論）。</li>
       <li>簡中 App 的「等待直到」那塊只寫「等待」；停止程式能不能用主機中間鍵；▶ 之後按主機右鍵是否立即出發。</li>
       <li>車頭 E 位置的零件是什麼、會不會擋到感測器。</li>
@@ -408,7 +408,7 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
         <text x="270" y="104" font-size="12" text-anchor="middle" fill="#9a3412" font-weight="700">橘色是感測器：</text>
         <text x="270" y="120" font-size="12" text-anchor="middle" fill="#9a3412" font-weight="700">一半在黑、一半在白</text>
       </svg>
-      <div class="guess" data-key="g.off"><p class="guess-q">先猜：車子會跑完一圈嗎？</p><div class="guess-opts"><button type="button" data-v="yes">會跑完一圈</button><button type="button" data-v="curve">急彎會衝出去</button><button type="button" data-v="no">一開始就跑歪</button></div><div class="guess-after" hidden>跑完再回來看。<button class="guess-reveal" type="button">看看為什麼</button></div><div class="guess-why" hidden>程式只有兩種動作：往右或往左，所以車子會左右擺動。直線容易，急彎比較難，因為彎得急，車子可能來不及修。結果以你們看到的為準。</div></div>
+      <div class="guess" data-key="g.off"><p class="guess-q">先猜：車子會跑完一圈嗎？</p><div class="guess-opts"><button type="button" data-v="yes">會跑完一圈</button><button type="button" data-v="curve">急彎會衝出去</button><button type="button" data-v="no">一開始就跑歪</button></div><div class="guess-after" hidden>跑完再回來看。<button class="guess-reveal" type="button">看看為什麼</button></div><div class="guess-why" hidden>程式只有兩種動作：往右或往左，所以車子會左右擺動。直線容易，急彎比較難，因為彎得急，轉向值不夠大時車子可能修不回來。結果以你們看到的為準。</div></div>
     </div>
     <div>
       <div class="blkstack"><span class="b b-ev hat">當 <i class="m">右</i> 按鈕 <i class="m">被按壓</i></span><span class="b b-move">將運轉電機設置為 <i class="m">C+D</i></span><span class="b b-move">將運動速度設置為 <i>30</i> %</span><span class="b b-ctl b-c">重複無限次<span class="in"><span class="b b-ctl b-c">如果 <i class="hx">B 顏色是 黑色 嗎？</i> 那麼<span class="in"><span class="b b-move">開始向 <i class="m">右:50</i> 移動</span></span><span class="mid">否則</span><span class="in"><span class="b b-move">開始向 <i class="m">左:-50</i> 移動</span></span><span class="end"></span></span></span><span class="end"></span></span></div>
@@ -485,7 +485,7 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
 <section class="step" data-type="task" data-part="調一調" data-sub="一次改一個" data-title="抖動、脫線：一次只改一個" data-min="6" data-color="#7c3aed">
   <p class="goal">讓車子跑完整圈不脫線。每次<b>只改一個</b>，記下結果。</p>
   <div class="three">
-    <div><b>速度</b>　太快，彎道來不及修。</div>
+    <div><b>速度</b>　太快，車子可能衝出去；慢一點比較穩，但跑一圈比較久。</div>
     <div><b>轉向值</b>　「右:50」和「左:-50」<b>一起改成同樣大小，算一個</b>。太小，彎不過來；太大，抖得很厲害。</div>
     <div><b>門檻</b>　太靠近白或黑，會判斷錯。</div>
   </div>
@@ -512,7 +512,7 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
     <label class="chk"><input type="checkbox" data-key="tu.c2"><span>有一次跑完一圈（或跑過急彎）</span></label>
   </div>
   <p class="adv"><b>進階</b>　改成走線的<b>左邊緣</b>：要改哪兩個數字？起點要放在哪裡？</p>
-  <div class="t"><h4>講法</h4><p>「每次只改一個，先想想會怎樣再跑，記下來。三個人自己分工。」「套件只有一顆感測器，一顆站在邊緣就夠了；兩顆會更平順，之後再說。」</p><h4>參考（不要給）</h4><p>官方 30 %、±50 是起點；急彎半徑 13 公分可能要降到 20～25 %，或轉向值 ±60～70（模擬器數據，真車待測）。進階：兩個轉向值的正負對調（右:-50 與左:50 互換），起點放在黑線左邊緣。</p><h4>卡點</h4><ul><li>一次改很多：「這一次只改一個」。</li><li>只改了一個轉向值（右:60、左:-50）：兩個要一起改。</li><li>時間不夠：只做兩次調整，不做進階。目標是 3 輪，不強求每個人跑完一圈。</li></ul></div>
+  <div class="t"><h4>講法</h4><p>「每次只改一個，先想想會怎樣再跑，記下來。三個人自己分工。」「套件只有一顆感測器，一顆站在邊緣就夠了；兩顆會更平順，之後再說。」</p><h4>參考（不要給）</h4><p>官方 30 %、±50 是起點；急彎半徑 11 公分。模擬器數據（沒有雜訊，真車待測）：30 %、±50 能跑完；速度 20～100 % 都能跑完；轉向 ±25 在急彎脫線、±35 以上能跑完、±100 原地打轉；門檻 10～99 能跑完、太靠近 100 貼線誤差變大。真車若衝出去，先試轉向值 ±60 或速度降到 20～25 %。進階：兩個轉向值的正負對調（右:-50 與左:50 互換），起點放在黑線左邊緣。</p><h4>卡點</h4><ul><li>一次改很多：「這一次只改一個」。</li><li>只改了一個轉向值（右:60、左:-50）：兩個要一起改。</li><li>時間不夠：只做兩次調整，不做進階。目標是 3 輪，不強求每個人跑完一圈。</li></ul></div>
 </section>
 
 <!-- ========== 12 出場題 ========== -->
@@ -526,7 +526,7 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
     <div class="q" data-key="oq2"><p class="q-t">2. 換到另一間教室，燈光不一樣。第一件事要做什麼？</p><div class="opts">
       <button type="button" data-ok="1" data-fb="燈光會改變反射光的數字，所以要重新量白和黑，再選中間。">重新量白和黑，再選門檻</button>
       <button type="button" data-fb="舊的門檻是在原本的燈光下量的，換地方可能就不準。">直接用舊的門檻</button>
-      <button type="button" data-fb="速度調最大只會更容易衝出去。">把速度調到最大</button></div><p class="fb" hidden></p></div>
+      <button type="button" data-fb="速度快慢不能解決門檻不準的問題，數字變了才要重新量。">把速度調到最大</button></div><p class="fb" hidden></p></div>
     <p class="quiz-state"></p>
   </div>
   <div class="t"><h4>講法</h4><p>「用今天學的，去新的地方也能做。」第 1 題：黑底白線，要找的是白，所以比較符號反過來。第 2 題：先量再選門檻。</p><h4>參考答案</h4><p>1：把「&lt;」改成「&gt;」。2：重新量白和黑，再選門檻。</p></div>
