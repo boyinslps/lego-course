@@ -82,8 +82,8 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
       <li>本節沒有任何聲音。</li>
     </ul>
     <h4>時間軸（分鐘）</h4>
-    <p>領箱 0–2 → 課前問題 2–7 → 循線說明 7–9 → 量一量與算門檻 9–16 → 如果…否則 16–20 → 官方程式 20–28 → 反射光版 28–33 → 循線測驗 33–35 → 調車（偏移轉彎）35–46 → 出場題 46–48 → 收拾 48–50。</p>
-    <p><b>檢查點與落後怎麼辦</b>：第 16 分鐘三個數字量好、門檻算好（落後：邊緣那格由老師示範，門檻用「白＋黑除以 2」帶過）；第 20 分鐘拉桿看過；第 28 分鐘官方程式在跑道上走過一次（落後：官方程式與反射光版合併，顏色版由老師示範）。</p>
+    <p>領箱 0–2 → 課前問題 2–7 → 循線說明 7–9 → 量一量與算門檻 9–14 → 如果…否則 14–18 → 官方程式 18–26 → 反射光版 26–31 → 循線測驗 31–33 → 調車（偏移轉彎）33–46 → 出場題 46–48 → 收拾 48–50。</p>
+    <p><b>檢查點與落後怎麼辦</b>：第 14 分鐘三個數字量好、門檻算好（落後：邊緣那格由老師示範，門檻用「白＋黑除以 2」帶過）；第 18 分鐘拉桿看過；第 26 分鐘官方程式在跑道上走過一次（落後：官方程式與反射光版合併，顏色版由老師示範）。</p>
     <h4>時間不夠時的砍法（照順序砍，被砍的下一節開頭補）</h4>
     <ol>
       <li>調車只做 2 次調整，不做進階。</li>
@@ -179,56 +179,31 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
 </section>
 
 <!-- ========== 4 量一量（手持）========== -->
-<section class="step" data-type="task" data-part="循線" data-sub="量一量" data-title="動手：量一量，算門檻" data-min="7" data-color="#e07a00">
-  <p class="goal">把<b>車子拿在手上</b>，感測器對準量測卡，用官方 App 的<b>主控面板</b>，量白紙、黑線、邊緣的數字，再自己算門檻。</p>
+<section class="step" data-type="task" data-part="循線" data-sub="量一量" data-title="動手：量一量，算門檻" data-min="5" data-color="#e07a00">
+  <p class="goal">跟上一節一樣：車子拿在手上量，這次多量一個<b>邊緣</b>（一半黑一半白），再算門檻。</p>
   <div class="two">
     <div>
       <ol class="steps-do">
-        <li>感測器線插在主機 <b>B</b>（上一節裝好了）。看老師示範：打開「<b>主控面板</b>」，找到接口 <b>B</b>，把顯示換成「<b>反射</b>」（選項有顏色、反射、紅、綠、藍）。</li>
-        <li>車子拿在手上，感測器<b>有燈的那一面朝下</b>，離量測卡約 <b>1 公分</b>（一根手指），穩住。對準「<b>白</b>」，讀數字，填「白紙」。數字在跳時，填<b>最常出現</b>的那個。</li>
-        <li>換到「<b>黑</b>」那格，填「黑線」。</li>
-        <li>換到「<b>邊緣</b>」那格（一半黑一半白），填「邊緣」。</li>
+        <li>主控面板，接口 <b>B</b> 換成「<b>反射</b>」（看老師示範）。</li>
+        <li>感測器對準量測卡，量<b>白、黑、邊緣</b>，填右邊。</li>
+        <li>門檻：白和黑的<b>中間</b>，自己算。</li>
       </ol>
-      <details class="signnote"><summary>找不到「反射」？用這支程式，按 ▶，看主機上的數字</summary>
-        <div class="blkstack"><span class="b b-ev hat">當程式啟動時</span><span class="b b-ctl b-c">重複無限次<span class="in"><span class="b b-light">寫入 <i class="hx">B 反射光</i></span><span class="b b-ctl">等待 <i>1</i> 秒</span></span><span class="end"></span></span></div>
-      </details>
     </div>
     <div>
       <table class="rec">
-        <tr><th>位置</th><th>反射光數字</th></tr>
         <tr><td><b>白紙</b></td><td><input type="number" step="1" data-key="rf.w" id="rf-w" aria-label="白紙的反射光"></td></tr>
         <tr><td><b>黑線</b></td><td><input type="number" step="1" data-key="rf.b" id="rf-b" aria-label="黑線的反射光"></td></tr>
         <tr><td><b>邊緣</b></td><td><input type="number" step="1" data-key="rf.e" id="rf-e" aria-label="邊緣的反射光"></td></tr>
+        <tr><td><b>我的門檻</b></td><td><input type="number" step="1" data-key="rf.thr" id="rf-thr" aria-label="我的門檻"></td></tr>
       </table>
     </div>
   </div>
+  <svg id="thr-svg" viewBox="0 0 420 64" role="img" aria-label="0 到 100 的橫條，標出白紙、黑線、邊緣和門檻的位置"></svg>
+  <p id="thr-t">先填白紙和黑線的數字，再自己算門檻。</p>
   <div class="checklist">
-    <label class="chk"><input type="checkbox" data-key="rf.c1"><span>三個數字都填了，白紙比黑線大</span></label>
+    <label class="chk"><input type="checkbox" data-key="rf.c1"><span>門檻和邊緣差不多（差 10 以內）；差很多，回去重量邊緣</span></label>
   </div>
-  <h3 class="mini">算門檻</h3>
-  <p class="signnote"><b>門檻</b>：分界數字，比它小是黑，比它大是白。<b>邊緣</b>：感測器一半在黑、一半在白時的數字；車子走在邊緣時，反射光會在門檻附近上下跳。</p>
-  <div class="two">
-    <div>
-      <ol class="steps-do">
-        <li>看你們量到的：白紙 <span class="mine"><span data-mirror="rf.w" data-empty="？"></span></span>、黑線 <span class="mine"><span data-mirror="rf.b" data-empty="？"></span></span>、邊緣 <span class="mine"><span data-mirror="rf.e" data-empty="？"></span></span>。</li>
-        <li>白和黑的<b>中間</b>是多少？<b>自己算</b>，填在右邊「我的門檻」。</li>
-      </ol>
-    </div>
-    <div>
-      <table class="rec">
-        <tr><td><b>我的門檻</b><br><small>（自己算、可以再調）</small></td><td><input type="number" step="1" data-key="rf.thr" id="rf-thr" aria-label="我的門檻"></td></tr>
-      </table>
-      <div class="thr">
-        <svg id="thr-svg" viewBox="0 0 420 64" role="img" aria-label="0 到 100 的橫條，標出白紙、黑線、邊緣和門檻的位置"></svg>
-        <p id="thr-t">先填白紙和黑線的數字，再自己算門檻。</p>
-      </div>
-    </div>
-  </div>
-  <div class="checklist">
-    <label class="chk"><input type="checkbox" data-key="rf.c2"><span>門檻是自己算的，在白和黑的中間</span></label>
-    <label class="chk"><input type="checkbox" data-key="rf.c3"><span>我的門檻和邊緣差不多（差 10 以內）；差很多，回去重量邊緣</span></label>
-  </div>
-  <div class="t"><h4>量一量：講法</h4><p>「上一節量過，今天在跑道上再量一次：白的數字大、黑的數字小，邊緣在中間。」把車子拿起來量，高度固定、手穩住。主控面板由老師投影示範。</p><h4>卡點</h4><ul><li>找不到「反射」：主控面板上點接口 B 的數字，可以切換「顏色／反射／紅／綠／藍」（實際位置待真機，上課示範）。找不到就用「找不到反射」那支程式。</li><li>數字一直跳：手要穩，高度固定（一根手指），別遮住感測器；可以把手靠在桌面穩住。</li><li>白黑差不到 30：感測器離紙太高，或紙反光，回報老師。</li><li>藍牙已連好，全程不換 USB。</li></ul><h4>算門檻：講法</h4><p>「門檻就是白和黑中間的數字。工具只畫圖、不給答案；跑車時不順，就回來調這個數字。」</p><h4>算門檻：卡點</h4><ul><li>前面數字沒填：回「量一量」那一步補。</li><li>白比黑小：量錯了，再量一次。</li><li>算不出中間：兩個數字加起來，除以 2。</li></ul></div>
+  <div class="t"><h4>講法</h4><p>「上一節量過，今天在跑道上快速再量一次，順便量邊緣。」L05 做過，一兩句帶過，不重教。把車子拿起來量，高度固定、手穩住；主控面板由老師投影示範。</p><h4>卡點</h4><ul><li>找不到「反射」：主控面板上點接口 B 的數字，可以切換「顏色／反射／紅／綠／藍」（實際位置待真機，上課示範）。找不到就用程式：當程式啟動時→重複無限次{寫入 B 反射光；等待 1 秒}，按 ▶ 看主機上的數字。</li><li>數字一直跳：手要穩，高度固定（一根手指），別遮住感測器；可以把手靠在桌面穩住。</li><li>白黑差不到 30：感測器離紙太高，或紙反光，回報老師。</li><li>藍牙已連好，全程不換 USB。</li></ul><h4>算門檻：講法</h4><p>「門檻就是白和黑中間的數字。工具只畫圖、不給答案；跑車時不順，就回來調這個數字。」</p><h4>算門檻：卡點</h4><ul><li>前面數字沒填：回「量一量」那一步補。</li><li>白比黑小：量錯了，再量一次。</li><li>算不出中間：兩個數字加起來，除以 2。</li></ul></div>
 </section>
 
 <!-- ========== 8 如果…那麼…否則 ========== -->
@@ -338,7 +313,7 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
 </section>
 
 <!-- ========== 13 調車：一次只改一個 ========== -->
-<section class="step" data-type="task" data-part="調一調" data-sub="一次改一個" data-title="調車：偏移轉彎，一次只改一個" data-min="11" data-color="#7c3aed">
+<section class="step" data-type="task" data-part="調一調" data-sub="一次改一個" data-title="調車：偏移轉彎，一次只改一個" data-min="13" data-color="#7c3aed">
   <p class="goal">讓車子跑完一圈，不衝出去。可以調<b>速度</b>、<b>轉向值</b>（右:50、左:-50）、<b>門檻</b>，每次<b>只改一個</b>。</p>
   <div class="daily"><b>為什麼只轉一個</b>　湯太鹹，如果同時加水、加糖、加醬油，變好喝了，你不知道是哪一樣有用。一次只改一個，才知道。</div>
   <p class="say">三步驟：①看車子哪裡不對　②選一個旋鈕改　③再跑一次，記下來</p>
