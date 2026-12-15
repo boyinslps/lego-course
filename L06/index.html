@@ -64,7 +64,7 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
   </div>
   <aside class="t t-head"><details><summary>老師說明：這節的坎、準備、時間軸、卡關處理、待確認（點一下展開／收合）</summary>
     <h4>這節的一個坎</h4>
-    <p>上一節（L05）車子「直走、看到線就停」。今天讓車子<b>沿著黑線走</b>：一顆感測器只知道「現在亮不亮」，不知道線在左邊還是右邊，所以車子要<b>站在黑線的邊緣</b>——偏進黑就往右偏、偏到白就往左偏（開關式循線，只有兩種動作；「偏」就是轉向值，<b>偏移轉彎</b>）。順序：<b>課前問題</b>（為什麼上一節車子超過了線、為什麼「如果…否則」沒放進重複就不理會黑線）→ 循線概念（站邊緣）→ 量白、黑、邊緣 → <b>學生自己算門檻</b> → 「如果…那麼…否則」→ 官方程式跑一次 → 換成反射光門檻 → 測驗 → 調車（偏移＝轉向值，一次只改一個）。本節<b>不教 PID／比例控制</b>。官方 Competition Ready 第 3 課「訓練營 3：巡線行駛」只給程式（用「顏色是黑色嗎」），沒有教反射光、門檻、為什麼站邊緣，這三件是我們自己補的。</p>
+    <p>上一節（L05）車子「直走、看到線就停」。今天讓車子<b>沿著黑線走</b>：一顆感測器只知道「現在亮不亮」，不知道線在左邊還是右邊，所以車子要<b>站在黑線的邊緣</b>——偏進黑就往右偏、偏到白就往左偏（開關式循線，只有兩種動作；「偏」就是轉向值，<b>偏移轉彎</b>）。順序：<b>課前問題</b>（為什麼上一節車子超過了線、為什麼「如果…否則」沒放進重複就不理會黑線）→ 循線概念（站邊緣）→ 量白、黑、邊緣 → <b>學生自己算門檻</b> → 「如果…那麼…否則」→ 循線程式（反射光門檻）→ 測驗 → 調車（偏移＝轉向值，一次只改一個）。本節<b>不教 PID／比例控制</b>。官方 Competition Ready 第 3 課「訓練營 3：巡線行駛」只給程式（用「顏色是黑色嗎」），沒有教反射光、門檻、為什麼站邊緣，這三件是我們自己補的。</p>
     <h4>與上一節（L05）的銜接</h4>
     <p>感測器<b>上一節已裝在車頭（插 B），今天不用重裝</b>；反射光、大於小於、門檻是什麼，L05 已教，今天只在跑道上重量一次（白、黑、邊緣）。L05 已有的步驟（走正方形、感測器原理、裝感測器）今天都拿掉。</p>
     <h4>課前問題的答案（老師口頭問，學生頁只放兩個問題，不是選擇題）</h4>
@@ -73,7 +73,7 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
     <h4>上課前一天一定要做</h4>
     <ul>
       <li><b>感測器</b>上一節裝在車頭、插 B；上課前確認每隊的感測器還在、線沒掉。兩台主機先<b>充好電、先配對好藍牙</b>。備案支架先做一台。</li>
-      <li><b>用真車完整走一遍本頁</b>：量白紙／黑線／邊緣；官方程式（30 %、右:50／左:-50）在跑道上跑一圈；再換反射光版。把<b>真實數字</b>寫回下面「待確認」並改學生頁。</li>
+      <li><b>用真車完整走一遍本頁</b>：量白紙／黑線／邊緣；循線程式（反射光＜門檻、30 %、右:50／左:-50）在跑道上跑一圈。把<b>真實數字</b>寫回下面「待確認」並改學生頁。</li>
       <li><b>跑道與量測卡</b>：<a href="跑道_A4x4.pdf" target="_blank" rel="noopener">跑道 A4 四張拼接（PDF，2×2，拼好 53×36 公分；第 1 頁是拼貼說明）</a>、<a href="量測卡_A4.pdf" target="_blank" rel="noopener">量測卡（PDF）</a>。列印選「實際大小 100 %」，<b>不要選「符合頁面」</b>；第一張左上角有 10 公分尺，印出來要量得剛好 10 公分。每隊一份跑道、一張量測卡。黑白列印，建議霧面紙（亮面碳粉可能反光，待真機確認）。</li>
       <li><b>跑道固定</b>：<b>前一天貼好</b>（重疊區用口紅膠、整張貼在厚紙板上，紙不能翹起，接縫錯位小於 1 公釐）；上課現場不拼。另備一張單張量測卡。十字對位記號是否避開黑線，真機再確認。每隊桌面約 60×45 公分。</li>
       <li>「量一量」那一步要用 App 的<b>主控面板</b>（接口 B 切到「反射」）：要接上主機才看得到，<b>上課時老師投影示範</b>；沒跟上的隊用「找不到反射」那支備案程式。也備好一張排好程式的截圖，排得慢的人照著抄。</li>
@@ -82,15 +82,14 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
       <li>本節沒有任何聲音。</li>
     </ul>
     <h4>時間軸（分鐘）</h4>
-    <p>領箱 0–2 → 課前問題 2–7 → 循線說明 7–9 → 量一量與算門檻 9–14 → 如果…否則 14–18 → 官方程式 18–26 → 反射光版 26–31 → 循線測驗 31–33 → 調車（偏移轉彎）33–46 → 出場題 46–48 → 收拾 48–50。</p>
-    <p><b>檢查點與落後怎麼辦</b>：第 14 分鐘三個數字量好、門檻算好（落後：邊緣那格由老師示範，門檻用「白＋黑除以 2」帶過）；第 18 分鐘拉桿看過；第 26 分鐘官方程式在跑道上走過一次（落後：官方程式與反射光版合併，顏色版由老師示範）。</p>
+    <p>領箱 0–2 → 課前問題 2–7 → 循線說明 7–9 → 量一量與算門檻 9–14 → 如果…否則 14–18 → 循線程式 18–29 → 循線測驗 29–31 → 調車（偏移轉彎）31–46 → 出場題 46–48 → 收拾 48–50。</p>
+    <p><b>檢查點與落後怎麼辦</b>：第 14 分鐘三個數字量好、門檻算好（落後：邊緣那格由老師示範，門檻用「白＋黑除以 2」帶過）；第 18 分鐘拉桿看過；第 29 分鐘循線程式在跑道上走過一次（落後：老師投影示範起點怎麼擺，學生直接照圖排）。</p>
     <h4>時間不夠時的砍法（照順序砍，被砍的下一節開頭補）</h4>
     <ol>
       <li>調車只做 2 次調整，不做進階。</li>
-      <li>「如果…否則」只做拉桿，不做先猜。</li>
+      <li>「如果…否則」只做拉桿。</li>
       <li>課前問題就兩題，口頭問，不用寫；時間緊就各一分鐘帶過。</li>
-      <li>官方程式與反射光版合併：學生直接照反射光版的完整積木圖排，顏色版由老師投影示範 1 分鐘，反射光版給 8 分。</li>
-      <li>量一量只量白和黑，邊緣由老師示範。</li>
+            <li>量一量只量白和黑，邊緣由老師示範。</li>
       <li>出場題只做第 1 題。</li>
       <li>到第 48 分鐘還沒做完，直接點「收拾」（收拾永遠可以點）。</li>
     </ol>
@@ -109,8 +108,7 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
       <li>App 主控面板切到「反射」的位置（量反射光要用，上課示範）。</li>
       <li>列印紙上白、黑、邊緣的實際數字，白黑差夠不夠；感測器離地約 1 公分時的數字。</li>
       <li>官方 30 %、±50 在 2 公分線、急彎半徑 11 公分能不能跑過；一圈幾秒（模擬器內建跑道放大 4 倍，一圈 69 秒；紙本 1:1 約 17 秒，無雜訊）。</li>
-      <li>顏色版和反射光版在真車上的差別（反射光版先猜的揭曉，不寫定論）。</li>
-      <li>簡中 App 的「等待直到」那塊只寫「等待」；按 ▶ 後車子是否立即出發；程式結束後馬達會不會繼續轉。</li>
+            <li>簡中 App 的「等待直到」那塊只寫「等待」；按 ▶ 後車子是否立即出發；程式結束後馬達會不會繼續轉。</li>
       <li>學生若想在 spike-sim 預習：模擬器字樣不同——「當程式開始」＝當程式啟動時、「一直重複」＝重複無限次、「執行」＝那麼、「小於」＝＜、「向 右:50 開始移動」＝開始向 右:50 移動；預設接口全不接、感測器預設 C，沒有主控面板「反射」切換（零件頁有讀數）。</li>
       <li>spike-sim 有「循線」和「循線（L05 跑道）」場地，可當沒有跑道時的備案或回家練習（積木字和官方不同、預設接口和我們的車不同）：<a href="https://boyinslps.github.io/robot-quest/spike-sim/" target="_blank" rel="noopener">SPIKE 模擬器</a>。</li>
     </ul>
@@ -210,7 +208,6 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
   <p class="goal">程式要<b>做選擇</b>：<b>如果</b>怎麼樣，<b>那麼</b>做一件事；<b>否則</b>做另一件事。</p>
   <p class="say">例如：<b>如果</b>下雨，<b>那麼</b>帶傘；<b>否則</b>戴帽子。只會走<b>其中一條路</b>。</p>
   <p class="say">「<b>反射光 ＜ 門檻</b>」是問：反射光比門檻小嗎？小＝比較暗＝看到黑，往右。</p>
-  <div class="guess" data-key="g.ie"><p class="guess-q">先猜：反射光是 80，門檻是 50，會走哪一條？</p><div class="guess-opts"><button type="button" data-v="then">那麼：開始向 右:50 移動</button><button type="button" data-v="else">否則：開始向 左:-50 移動</button></div><div class="guess-after" hidden>拉拉看再回來看。<button class="guess-reveal" type="button">看看為什麼</button></div><div class="guess-why" hidden>80 大於 50，不比 50 小，條件「反射光 ＜ 50」的答案是「不是」，所以走「否則」：往左。</div></div>
   <p class="say">拉拉看：改反射光，看程式走哪一條路。</p>
   <div class="ie">
     <p class="ie-in"><span>反射光 <input id="ie-v" type="range" min="0" max="100" step="1" value="80" aria-label="反射光"> <b id="ie-vn">80</b></span><span>門檻 <input id="ie-t" type="number" min="0" max="100" step="1" value="50" aria-label="門檻"></span></p>
@@ -218,21 +215,18 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
     <p class="ie-out" id="ie-out" aria-live="polite"></p>
   </div>
   <p class="say">要放進「<b>重複無限次</b>」裡，才會<b>一直檢查、一直選</b>（課前問題第 2 題）。</p>
-  <div class="checklist">
-    <label class="chk"><input type="checkbox" data-key="ie.c1"><span>我把反射光拉到比門檻小、比門檻大，兩條路都看過了</span></label>
-  </div>
   <div class="t"><h4>講法</h4><p>「如果…那麼…否則，兩條路只走一條。條件是六角形，答案只有是或不是。」拉桿由學生自己拉：比門檻小，條件是「是」走「那麼」（看到黑，往右）；比門檻大，走「否則」（看到白，往左）。</p><h4>卡點</h4><ul><li>以為兩個都會做：拉到 20 和 80，看亮起來的是哪一個。</li><li>「小於」「大於」搞反：尖的那頭對著小的數字；反射光比門檻小，條件才是「是」。</li><li>這一頁沒有車子，只是拉桿；真正的積木在下一頁排。</li></ul></div>
 </section>
 
-<!-- ========== 10 官方程式 ========== -->
-<section class="step" data-type="task" data-part="循線" data-sub="官方程式" data-title="動手：照官方程式沿線走" data-min="8" data-color="#16a34a">
-  <p class="goal">照右邊的圖排好，把車放在跑道上，按 App 的 <b>▶</b> 出發。</p>
+<!-- ========== 10 循線程式 ========== -->
+<section class="step" data-type="task" data-part="循線" data-sub="循線程式" data-title="動手：用反射光沿著黑線走" data-min="11" data-color="#16a34a">
+  <p class="goal">排好循線程式，把車放在跑道上，按 App 的 <b>▶</b>，讓車子沿著黑線走。</p>
   <div class="two">
     <div>
       <ol class="steps-do">
-        <li>照右邊的圖排好。</li>
-        <li>車子放在跑道「起點」，車頭順著線（照跑道上灰色箭頭的方向），<b>感測器壓在黑線的右邊緣</b>（看下面的圖）。</li>
-        <li>按 App 的 <b>▶</b>，車子出發。要停：按 App 的停止鈕。</li>
+        <li>照右邊的圖排好。六角形的「<b>B 反射光 &lt; ？% 嗎？</b>」（App 上寫「反射是否 &lt; ？%」），「？」填你們的門檻：<span class="mine"><span data-mirror="rf.thr" data-empty="上一頁填的門檻"></span></span></li>
+        <li>車子放在跑道「起點」，車頭順著灰色箭頭，<b>感測器壓在黑線的右邊緣</b>（看下面的圖）。</li>
+        <li>按 <b>▶</b>，車子出發。要停：按 App 的停止鈕。</li>
       </ol>
       <svg class="fig" viewBox="0 0 330 170" width="330" role="img" aria-label="起點擺法俯視：黑線在車子左手邊，感測器在車頭左前角，壓在黑線右邊緣，白紙在右邊">
         <rect x="0" y="0" width="330" height="170" fill="#f8fafc"/>
@@ -250,43 +244,18 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
         <text x="270" y="104" font-size="12" text-anchor="middle" fill="#9a3412" font-weight="700">橘色是感測器：</text>
         <text x="270" y="120" font-size="12" text-anchor="middle" fill="#9a3412" font-weight="700">一半在黑、一半在白</text>
       </svg>
-      <div class="guess" data-key="g.off"><p class="guess-q">先猜：車子會跑完一圈嗎？</p><div class="guess-opts"><button type="button" data-v="yes">會跑完一圈</button><button type="button" data-v="curve">急彎會衝出去</button><button type="button" data-v="no">一開始就跑歪</button></div><div class="guess-after" hidden>跑完再回來看。<button class="guess-reveal" type="button">看看為什麼</button></div><div class="guess-why" hidden>程式只有兩種動作：往右或往左，所以車子會左右擺動。直線容易，急彎比較難，因為彎得急，轉向值不夠大時車子可能拐不回來。結果以你們看到的為準。</div></div>
     </div>
     <div>
-      <div class="blkstack"><span class="b b-ev hat">當程式啟動時</span><span class="b b-move">將運轉電機設置為 <i class="m">C+D</i></span><span class="b b-move">將運動速度設置為 <i>30</i> %</span><span class="b b-ctl b-c">重複無限次<span class="in"><span class="b b-ctl b-c">如果 <i class="hx">B 顏色是 黑色 嗎？</i> 那麼<span class="in"><span class="b b-move">開始向 <i class="m">右:50</i> 移動</span></span><span class="mid">否則</span><span class="in"><span class="b b-move">開始向 <i class="m">左:-50</i> 移動</span></span><span class="end"></span></span></span><span class="end"></span></span></div>
+      <div class="blkstack"><span class="b b-ev hat">當程式啟動時</span><span class="b b-move">將運轉電機設置為 <i class="m">C+D</i></span><span class="b b-move">將運動速度設置為 <i>30</i> %</span><span class="b b-ctl b-c">重複無限次<span class="in"><span class="b b-ctl b-c">如果 <i class="hx">B 反射光 &lt; <i class="x"><span data-mirror="rf.thr" data-empty="門檻"></span></i> % 嗎？</i> 那麼<span class="in"><span class="b b-move">開始向 <i class="m">右:50</i> 移動</span></span><span class="mid">否則</span><span class="in"><span class="b b-move">開始向 <i class="m">左:-50</i> 移動</span></span><span class="end"></span></span></span><span class="end"></span></span></div>
       <p class="say">「右:50」「左:-50」是轉向值：一邊走、一邊往右（往左）偏，數字越大偏越多，這就是<b>偏移轉彎</b>。<br>一直原地轉？感測器可能在線外的白紙上，搬到黑線的右邊緣。</p>
     </div>
   </div>
   <p class="say">車子走到哪裡？</p>
-  <select data-key="of.where" aria-label="官方程式走到哪裡"><option value=""></option><option>跑完一圈</option><option>直線就出去了</option><option>緩彎出去了</option><option>急彎出去了</option></select>
+  <select data-key="rv.where" aria-label="車子走到哪裡"><option value=""></option><option>跑完一圈</option><option>直線就出去了</option><option>緩彎出去了</option><option>急彎出去了</option></select>
   <div class="checklist">
-    <label class="chk"><input type="checkbox" data-key="of.c1"><span>按 ▶ 後，車子會沿著線走</span></label>
+    <label class="chk"><input type="checkbox" data-key="rv.c1"><span>跑了一次，記下車子走到哪裡</span></label>
   </div>
-  <div class="t"><h4>講法</h4><p>「先照官方程式跑一次，看看它怎麼走。站在車後面往前看，黑色在左手邊、白色在右手邊。」</p><h4>卡點</h4><ul><li>沒反應：有沒有按 App 的 ▶？線插 C、D 嗎？「將運轉電機設置為」是 C+D 嗎？</li><li>一直原地轉：起點擺在線的左邊緣，搬到右邊緣。</li><li>跑道上的繞行方向：規劃用逆時針；起點跑道上有灰色箭頭。</li><li>官方 30 %、±50 在急彎能不能跑過，待真機確認。顏色版和下一步反射光版哪個比較好，<b>先不下結論</b>，看學生自己的結果；兩版差不多時就說：「反射光版的好處是黑白的分界由你們自己決定，換紙或換燈光都能自己調。」</li><li>分工讓學生自己分。</li></ul></div>
-</section>
-
-<!-- ========== 11 反射光版 ========== -->
-<section class="step" data-type="task" data-part="循線" data-sub="反射光版" data-title="動手：換成反射光門檻" data-min="5" data-color="#16a34a">
-  <p class="goal">把「顏色是黑色嗎」換成「<b>反射光 &lt; 門檻</b>」，用你們自己決定的門檻：黑白的分界由你們決定，換紙或換燈光都能自己調。</p>
-  <div class="two">
-    <div>
-      <ol class="steps-do">
-        <li>把「B 顏色是 黑色 嗎？」拖掉，換成六角形的「<b>B 反射光 &lt; ？% 嗎？</b>」（App 上寫「反射是否 &lt; ？%」）。</li>
-        <li>「？」填你們的門檻：<span class="mine"><span data-mirror="rf.thr" data-empty="算門檻那一步填的數字"></span></span></li>
-        <li><b>只換這一塊</b>，其他不動。按 ▶，看車子怎麼走。</li>
-      </ol>
-    </div>
-    <div>
-      <div class="blkstack"><span class="b b-ev hat">當程式啟動時</span><span class="b b-move">將運轉電機設置為 <i class="m">C+D</i></span><span class="b b-move">將運動速度設置為 <i>30</i> %</span><span class="b b-ctl b-c">重複無限次<span class="in"><span class="b b-ctl b-c">如果 <i class="hx">B 反射光 &lt; <i class="x"><span data-mirror="rf.thr" data-empty="門檻"></span></i> % 嗎？</i> 那麼<span class="in"><span class="b b-move">開始向 <i class="m">右:50</i> 移動</span></span><span class="mid">否則</span><span class="in"><span class="b b-move">開始向 <i class="m">左:-50</i> 移動</span></span><span class="end"></span></span></span><span class="end"></span></span></div>
-    </div>
-  </div>
-  <p class="say">車子走到哪裡？</p>
-  <select data-key="rv.where" aria-label="反射光版走到哪裡"><option value=""></option><option>跑完一圈</option><option>直線就出去了</option><option>緩彎出去了</option><option>急彎出去了</option></select>
-  <div class="checklist">
-    <label class="chk"><input type="checkbox" data-key="rv.c1"><span>只換了一塊，其他沒動</span></label>
-    <label class="chk"><input type="checkbox" data-key="rv.c2"><span>跑了一次，記下車子走到哪裡</span></label>
-  </div>
-  <div class="t"><h4>講法</h4><p>「只換一塊，其他都不動，才知道差在哪。」這一頁的重點是「切換點由你們決定」，不是「一定比較穩」。進階的預期：白紙也常被當成黑線，車子一直往右轉（待真機）。</p><h4>卡點</h4><ul><li>放成圓形的「反射光」那塊：要六角形、後面有「嗎？」的那塊。</li><li>比較符號要選「&lt;」。</li><li>門檻沒填：回「算門檻」那一步。</li><li>前一步被砍掉（官方程式與反射光版合併）：請學生照右邊的整排積木從頭排。</li></ul></div>
+  <div class="t"><h4>講法</h4><p>「站在車後面往前看，黑色在左手邊、白色在右手邊。照圖排，門檻用你們自己算的。」重點是「黑白的分界由你們決定」，換紙或換燈光都能自己調。</p><h4>卡點</h4><ul><li>沒反應：有沒有按 App 的 ▶？線插 C、D 嗎？「將運轉電機設置為」是 C+D 嗎？</li><li>放成圓形的「反射光」那塊：要六角形、後面有「嗎？」的那塊；比較符號要選「&lt;」。</li><li>一直原地轉：感測器擺到線外的白紙上了，搬到黑線的右邊緣（模擬器上擺左邊緣會自己修回來，不會原地轉；真車待確認）。</li><li>門檻沒填：回「算門檻」那一步。</li><li>跑道上的繞行方向：規劃用逆時針；起點跑道上有灰色箭頭。</li><li>官方 30 %、±50 在急彎能不能跑過，待真機確認。</li><li>分工讓學生自己分。</li></ul></div>
 </section>
 
 <!-- ========== 12 循線小測驗 ========== -->
@@ -311,7 +280,7 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
 </section>
 
 <!-- ========== 13 調車：一次只改一個 ========== -->
-<section class="step" data-type="task" data-part="調一調" data-sub="一次改一個" data-title="調車：偏移轉彎，一次只改一個" data-min="13" data-color="#7c3aed">
+<section class="step" data-type="task" data-part="調一調" data-sub="一次改一個" data-title="調車：偏移轉彎，一次只改一個" data-min="15" data-color="#7c3aed">
   <p class="goal">讓車子跑完一圈，不衝出去。可以調<b>速度</b>、<b>轉向值</b>（右:50、左:-50）、<b>門檻</b>，每次<b>只改一個</b>。</p>
   <p class="say">三步驟：①看車子哪裡不對　②選一個旋鈕改　③再跑一次，記下來</p>
   <table class="diag">
@@ -337,7 +306,7 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
     <label class="chk"><input type="checkbox" data-key="tu.c1"><span>每次只改一個旋鈕</span></label>
     <label class="chk"><input type="checkbox" data-key="tu.c2"><span>有一次跑完一圈（或跑過急彎）</span></label>
   </div>
-  <div class="t"><h4>講法</h4><p>「速度、轉向值、門檻，每次只改一個：先看車子哪裡不對，選一個改，再跑一次，記下來。」用「煮湯」那個例子講為什麼只改一個。「套件只有一顆感測器，一顆站在邊緣就夠了；兩顆會更平順，之後再說。」</p><h4>參考（不要給）</h4><p>官方 30 %、±50 是起點；急彎半徑 11 公分。模擬器數據（沒有雜訊，真車待測，模擬器內建跑道一圈 69 秒、官方顏色版和反射光版都跑完）：30 %、±50 能跑完；速度 20～100 % 都能跑完；轉向 ±35 以上能跑完、±100 原地打轉（±25 在放大 4 倍的內建跑道也能跑完、一圈 46 秒；急彎脫線是 1:1 紙本跑道的結果，沒在紙本重跑）；門檻 10～88 能跑完、≤7 和 ≥90 脫線。真車若衝出去，先試轉向值 ±60 或速度降到 20～25 %。口頭進階（學生頁已拿掉）：改成走線的左邊緣——兩個轉向值的正負對調（右:-50 與左:50 互換），起點放在黑線左邊緣。</p><h4>卡點</h4><ul><li>一次改很多：「這一次只改一個」。</li><li>只改了一個轉向值（右:60、左:-50）：兩個要一起改。</li><li>時間不夠：只做兩次調整，不做進階。目標是 3 輪，不強求每個人跑完一圈。</li></ul></div>
+  <div class="t"><h4>講法</h4><p>「速度、轉向值、門檻，每次只改一個：先看車子哪裡不對，選一個改，再跑一次，記下來。」用「煮湯」那個例子講為什麼只改一個。「套件只有一顆感測器，一顆站在邊緣就夠了；兩顆會更平順，之後再說。」</p><h4>參考（不要給）</h4><p>官方 30 %、±50 是起點；急彎半徑 11 公分。模擬器數據（沒有雜訊，真車待測，模擬器內建跑道一圈 69 秒、官方顏色版和反射光版在模擬器都跑完）：30 %、±50 能跑完；速度 20～100 % 都能跑完；轉向 ±35 以上能跑完、±100 原地打轉（±25 在放大 4 倍的內建跑道也能跑完、一圈 46 秒；急彎脫線是 1:1 紙本跑道的結果，沒在紙本重跑）；門檻 10～88 能跑完、≤7 和 ≥90 脫線。真車若衝出去，先試轉向值 ±60 或速度降到 20～25 %。口頭進階（學生頁已拿掉）：改成走線的左邊緣——兩個轉向值的正負對調（右:-50 與左:50 互換），起點放在黑線左邊緣。</p><h4>卡點</h4><ul><li>一次改很多：「這一次只改一個」。</li><li>只改了一個轉向值（右:60、左:-50）：兩個要一起改。</li><li>時間不夠：只做兩次調整，不做進階。目標是 3 輪，不強求每個人跑完一圈。</li></ul></div>
 </section>
 
 <!-- ========== 14 出場題 ========== -->
