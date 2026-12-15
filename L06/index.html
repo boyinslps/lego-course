@@ -150,7 +150,7 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
 <!-- ========== 6 循線說明 ========== -->
 <section class="step" data-type="intro" data-part="循線" data-sub="說明" data-title="循線：站在線的邊緣" data-min="2" data-color="#16a34a">
   <p class="goal">一顆感測器只知道「現在亮不亮」。讓它<b>站在黑線的邊緣</b>，車子就知道該往哪邊拐。</p>
-  <p class="warnbox">感測器在車頭左邊，黑線在它的左手邊。<br><b>看到黑</b>：太靠近線了，往<b>右</b>離開一點。<br><b>看到白</b>：離線太遠了，往<b>左</b>靠回來。</p>
+  <p class="say">感測器在車頭左邊，黑線在它的左手邊。<br><b>看到黑</b>：太靠近線了，往<b>右</b>離開一點。<br><b>看到白</b>：離線太遠了，往<b>左</b>靠回來。</p>
   <div class="figrow">
     <figure><svg viewBox="0 0 360 150" role="img" aria-label="感測器沿著黑線右邊緣走：光點進黑線往右，光點到白紙往左，路徑是小小的鋸齒">
       <rect x="0" y="0" width="360" height="150" fill="#f8fafc"/>
@@ -174,7 +174,6 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
       <text x="20" y="70" font-size="26" font-weight="700" fill="#fbbf24">？</text>
     </svg><figcaption><b>站在中央</b>：偏出去不管往哪一邊，看到的都是白，不知道該往哪邊拐。</figcaption></figure>
   </div>
-  <div class="daily"><b>生活中的例子</b>　閉著眼睛，一隻手沿著走廊的牆走：手碰到牆就離牆一點，碰不到牆就靠牆一點。</div>
   <div class="t"><h4>講法</h4><p>「為什麼站邊緣？問大家：感測器站黑線正中間，偏出去看到白，是偏左還是偏右？」「看到黑往右、看到白往左：這叫開關式循線，只有兩種動作。比賽隊伍會用更平順的方法，之後再說。」積木在下一頁才看，這一頁只講概念。</p><h4>備註</h4><p>黑→右是官方的寫法，感測器走在黑線的<b>右邊緣</b>。若要走左邊緣，兩個轉向值的正負對調（調車那一步的進階）。「B 反射光 &lt; 門檻」在官方 App 寫「反射是否 &lt; ○ %？」。</p></div>
 </section>
 
@@ -209,8 +208,8 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
 <!-- ========== 8 如果…那麼…否則 ========== -->
 <section class="step" data-type="task" data-part="循線" data-sub="如果否則" data-title="如果…那麼…否則：兩條路選一條" data-min="4" data-color="#16a34a">
   <p class="goal">程式要<b>做選擇</b>：<b>如果</b>怎麼樣，<b>那麼</b>做一件事；<b>否則</b>做另一件事。</p>
-  <div class="daily"><b>生活中的例子</b>　如果下雨，那麼帶傘；否則戴帽子。每天只會走<b>其中一條路</b>，不會兩個都做。</div>
-  <div class="signnote">上一節學過：「<b>反射光 ＜ 門檻</b>」是問<b>反射光比門檻小嗎？</b>小＝比較暗＝看到黑，車子要往右離開線。</div>
+  <p class="say">例如：<b>如果</b>下雨，<b>那麼</b>帶傘；<b>否則</b>戴帽子。只會走<b>其中一條路</b>。</p>
+  <p class="say">「<b>反射光 ＜ 門檻</b>」是問：反射光比門檻小嗎？小＝比較暗＝看到黑，往右。</p>
   <div class="guess" data-key="g.ie"><p class="guess-q">先猜：反射光是 80，門檻是 50，會走哪一條？</p><div class="guess-opts"><button type="button" data-v="then">那麼：開始向 右:50 移動</button><button type="button" data-v="else">否則：開始向 左:-50 移動</button></div><div class="guess-after" hidden>拉拉看再回來看。<button class="guess-reveal" type="button">看看為什麼</button></div><div class="guess-why" hidden>80 大於 50，不比 50 小，條件「反射光 ＜ 50」的答案是「不是」，所以走「否則」：往左。</div></div>
   <p class="say">拉拉看：改反射光，看程式走哪一條路。</p>
   <div class="ie">
@@ -218,7 +217,7 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
     <div class="blkstack"><span class="b b-ctl b-c">如果 <i class="hx">B 反射光 &lt; <span id="ie-tn">50</span> % 嗎？</i> 那麼<span class="in"><span class="b b-move" id="ie-then">開始向 <i class="m">右:50</i> 移動</span></span><span class="mid">否則</span><span class="in"><span class="b b-move" id="ie-else">開始向 <i class="m">左:-50</i> 移動</span></span><span class="end"></span></span></div>
     <p class="ie-out" id="ie-out" aria-live="polite"></p>
   </div>
-  <p class="warnbox">要記得：把這一塊放進「<b>重複無限次</b>」裡，程式才會<b>一直檢查、一直選</b>（課前問題第 2 題）。車子循線就是這樣左右擺動前進。</p>
+  <p class="say">要放進「<b>重複無限次</b>」裡，才會<b>一直檢查、一直選</b>（課前問題第 2 題）。</p>
   <div class="checklist">
     <label class="chk"><input type="checkbox" data-key="ie.c1"><span>我把反射光拉到比門檻小、比門檻大，兩條路都看過了</span></label>
   </div>
@@ -255,7 +254,7 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
     </div>
     <div>
       <div class="blkstack"><span class="b b-ev hat">當程式啟動時</span><span class="b b-move">將運轉電機設置為 <i class="m">C+D</i></span><span class="b b-move">將運動速度設置為 <i>30</i> %</span><span class="b b-ctl b-c">重複無限次<span class="in"><span class="b b-ctl b-c">如果 <i class="hx">B 顏色是 黑色 嗎？</i> 那麼<span class="in"><span class="b b-move">開始向 <i class="m">右:50</i> 移動</span></span><span class="mid">否則</span><span class="in"><span class="b b-move">開始向 <i class="m">左:-50</i> 移動</span></span><span class="end"></span></span></span><span class="end"></span></span></div>
-      <p class="signnote">「顏色是黑色嗎」：只分「是黑色」和「不是黑色」。App 上寫「颜色是否为 黑色？」。<br>「右:50」「左:-50」是上一節的轉向值：一邊走、一邊往右（往左）偏，數字越大偏得越多，這就是<b>偏移轉彎</b>。<br>一直原地轉？感測器可能放到線外的白紙上了，搬到黑線的右邊緣。</p>
+      <p class="say">「右:50」「左:-50」是轉向值：一邊走、一邊往右（往左）偏，數字越大偏越多，這就是<b>偏移轉彎</b>。<br>一直原地轉？感測器可能在線外的白紙上，搬到黑線的右邊緣。</p>
     </div>
   </div>
   <p class="say">車子走到哪裡？</p>
@@ -276,7 +275,6 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
         <li>「？」填你們的門檻：<span class="mine"><span data-mirror="rf.thr" data-empty="算門檻那一步填的數字"></span></span></li>
         <li><b>只換這一塊</b>，其他不動。按 ▶，看車子怎麼走。</li>
       </ol>
-      <p class="signnote">門檻是你們自己算的，跑起來不順，就回來改它。</p>
     </div>
     <div>
       <div class="blkstack"><span class="b b-ev hat">當程式啟動時</span><span class="b b-move">將運轉電機設置為 <i class="m">C+D</i></span><span class="b b-move">將運動速度設置為 <i>30</i> %</span><span class="b b-ctl b-c">重複無限次<span class="in"><span class="b b-ctl b-c">如果 <i class="hx">B 反射光 &lt; <i class="x"><span data-mirror="rf.thr" data-empty="門檻"></span></i> % 嗎？</i> 那麼<span class="in"><span class="b b-move">開始向 <i class="m">右:50</i> 移動</span></span><span class="mid">否則</span><span class="in"><span class="b b-move">開始向 <i class="m">左:-50</i> 移動</span></span><span class="end"></span></span></span><span class="end"></span></span></div>
@@ -315,7 +313,6 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
 <!-- ========== 13 調車：一次只改一個 ========== -->
 <section class="step" data-type="task" data-part="調一調" data-sub="一次改一個" data-title="調車：偏移轉彎，一次只改一個" data-min="13" data-color="#7c3aed">
   <p class="goal">讓車子跑完一圈，不衝出去。可以調<b>速度</b>、<b>轉向值</b>（右:50、左:-50）、<b>門檻</b>，每次<b>只改一個</b>。</p>
-  <div class="daily"><b>為什麼只轉一個</b>　湯太鹹，如果同時加水、加糖、加醬油，變好喝了，你不知道是哪一樣有用。一次只改一個，才知道。</div>
   <p class="say">三步驟：①看車子哪裡不對　②選一個旋鈕改　③再跑一次，記下來</p>
   <table class="diag">
     <tr><th>看到什麼</th><th>先試哪一個</th></tr>
@@ -324,7 +321,7 @@ h3.mini{margin:14px 0 6px;font-size:1.2rem;color:#be185d}
     <tr><td>一直往同一邊跑掉</td><td>門檻改成「邊緣」量到的數字</td></tr>
     <tr><td>一直在原地轉圈</td><td>起點擺對了嗎？（感測器壓在黑線右邊緣）</td></tr>
   </table>
-  <p class="signnote">小小地左右擺動是正常的；擺得很大、衝出跑道才要調。「右:60」的話，左就是「-60」。</p>
+  <p class="say">小小地左右擺動是正常的；擺得很大、衝出跑道才要調。「右:60」的話，左就是「-60」。</p>
   <table class="rec">
     <tr><th>第幾次</th><th>改了哪一個旋鈕</th><th>改成多少</th><th>結果</th></tr>
     <tr><td>原本</td><td class="l" colspan="2">速度 30、轉向 ±50、門檻 <span class="mine"><span data-mirror="rf.thr" data-empty="（你算的門檻）"></span></span></td><td><span class="mine"><span data-mirror="rv.where" data-empty="（反射光版的結果）"></span></span></td></tr>
